@@ -75,15 +75,3 @@ def generate_schedule(selected_groups, days_per_week):
                 schedule[f"Week {week}"][f"Day {(day % days_per_week) + 1}"] = daily_workouts[day]
     
     return dict(schedule)
-
-# Example usage
-selected = ["Chest", "Back", "Legs", "Shoulders", "Arms", "Core"]
-days_per_week = 3
-
-schedule = generate_schedule(selected, days_per_week)
-print(schedule)
-# Print the schedule
-for week, days in schedule.items():
-    print(f"\n{week}:")
-    for day, groups in days.items():
-        print(f"  {day}: {' + '.join(groups)}")
