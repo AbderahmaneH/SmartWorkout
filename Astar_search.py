@@ -1,10 +1,11 @@
 import json
-from collections import defaultdict
+from collections import deque, defaultdict
 import os
 import sys
 import math
 import heapq
 
+# Muscle group mapping
 MUSCLE_GROUPS = {
     "Chest": ["chest"],
     "Back": ["lats", "middle back", "traps", "lower back"],
@@ -15,24 +16,34 @@ MUSCLE_GROUPS = {
 }
 
 def safe_lower(s):
+    """Safely convert string to lowercase handling None"""
     return s.lower().strip() if s and isinstance(s, str) else ""
 
 def load_exercises():
+    """Safely load and validate exercise data with null checks"""
     try:
         base_dir = os.path.dirname(os.path.abspath(__file__))
-        json_path = os.path.join(base_dir, 'Dataset', 'exercises.json')
-
+        json_path = os.path.join(base_dir, 'Dataset\\exercises.json')
+        
         if not os.path.exists(json_path):
             raise FileNotFoundError(f"exercises.json not found at {json_path}")
-
+        
         with open(json_path, 'r') as f:
             data = json.load(f)
-
-        required_fields = {'name', 'level', 'equipment', 'primaryMuscles', 'duration_seconds', 'intensity', 'cost'}
+        
+        if not isinstance(data, list):
+            raise ValueError("Expected list of exercises in JSON")
+            
+        required_fields = {
+            'name', 'level', 'equipment', 'primaryMuscles',
+            'duration_seconds', 'intensity', 'cost'
+        }
+        
         validated_data = []
-
         for ex in data:
-            if not all(field in ex and ex[field] is not None for field in required_fields):
+            if not all(field in ex for field in required_fields):
+                continue
+            if any(ex[field] is None for field in required_fields):
                 continue
             try:
                 ex['duration_seconds'] = float(ex['duration_seconds'])
@@ -44,7 +55,6 @@ def load_exercises():
             except (ValueError, TypeError):
                 continue
         return validated_data
-
     except Exception as e:
         print(f"Error loading exercises: {str(e)}")
         sys.exit(1)
@@ -52,16 +62,27 @@ def load_exercises():
 EXERCISES = load_exercises()
 
 def get_intensity_range(level):
+    """Get intensity range with null-safe level checking"""
+    if not level:
+        return (0, 5)
+    
     level = safe_lower(level)
-    return {
+    ranges = {
         'beginner': (2, 3),
         'intermediate': (3, 4),
         'expert': (4, 5)
-    }.get(level, (0, 5))
+    }
+    return ranges.get(level, (0, 5))
 
 def expand_target_muscles(target_muscles):
+    """Expand main muscle groups with null safety"""
+    if not target_muscles:
+        return []
+        
     expanded = set()
-    for muscle in target_muscles or []:
+    for muscle in target_muscles:
+        if not muscle:
+            continue
         muscle_lower = safe_lower(muscle)
         if muscle_lower in map(safe_lower, MUSCLE_GROUPS.keys()):
             key = next(k for k in MUSCLE_GROUPS if safe_lower(k) == muscle_lower)
@@ -71,134 +92,211 @@ def expand_target_muscles(target_muscles):
     return list(expanded)
 
 def filter_exercises(equipments, level, target_muscles):
-    ALL_EQUIPMENTS = {"bands", "barbell", "body only", "cable", "dumbbell", "e-z curl bar", "exercise ball", "foam roll", "kettlebells", "machine", "medicine ball", "other"}
-
+    """Null-safe exercise filtering with special equipment handling"""
+    if not level or not target_muscles:
+        return []
+    
+    ALL_EQUIPMENTS = {
+        "bands", "barbell", "body only", "cable", "dumbbell", 
+        "e-z curl bar", "exercise ball", "foam roll", "kettlebells", 
+        "machine", "medicine ball", "other"
+    }
+    
     min_int, max_int = get_intensity_range(level)
+    expanded_muscles = expand_target_muscles(target_muscles)
     norm_level = safe_lower(level)
-    norm_muscles = [safe_lower(m) for m in expand_target_muscles(target_muscles)]
-    norm_equip = [safe_lower(e) for e in (equipments or [])] or list(ALL_EQUIPMENTS)
-    if 'any' in norm_equip:
+    norm_muscles = [safe_lower(m) for m in expanded_muscles]
+    
+    if not equipments:
         norm_equip = list(ALL_EQUIPMENTS)
-    elif 'body only' not in norm_equip:
-        norm_equip.append('body only')
-
-    return [
-        ex for ex in EXERCISES
-        if safe_lower(ex['equipment']) in norm_equip
-        and safe_lower(ex['level']) == norm_level
-        and any(safe_lower(m) in norm_muscles for m in ex.get('primaryMuscles', []))
-        and min_int <= ex.get('intensity', 0) <= max_int
-    ]
+    else:
+        norm_equip = [safe_lower(e) for e in equipments]
+        if 'any' in norm_equip:
+            norm_equip = list(ALL_EQUIPMENTS)
+        elif 'body only' not in norm_equip:
+            norm_equip.append('body only')
+    
+    valid_exercises = []
+    
+    for ex in EXERCISES:
+        ex_equip = safe_lower(ex.get('equipment'))
+        ex_level = safe_lower(ex.get('level'))
+        ex_muscles = [safe_lower(m) for m in ex.get('primaryMuscles', [])]
+        ex_intensity = ex.get('intensity', 0)
+        
+        if ex_equip not in norm_equip:
+            continue
+        if ex_level != norm_level:
+            continue
+        if not any(m in norm_muscles for m in ex_muscles):
+            continue
+        if not (min_int <= ex_intensity <= max_int):
+            continue
+            
+        valid_exercises.append(ex)
+        
+    return valid_exercises
 
 def calculate_max_cost(duration, level):
-    level_multipliers = {'beginner': 32, 'intermediate': 40, 'expert': 50}
-    norm_level = safe_lower(level) if level else 'beginner'
-    return (float(duration) / 500) * level_multipliers.get(norm_level, 32)
+    """Calculate max cost based on duration and user level"""
+    try:
+        duration = float(duration)
+        if duration <= 0:
+            return float('inf')
+            
+        level_multipliers = {
+            'beginner': 32,
+            'intermediate': 40,
+            'expert': 50
+        }
+        
+        norm_level = safe_lower(level) if level else 'beginner'
+        multiplier = level_multipliers.get(norm_level, 32)
+        
+        return (duration / 500) * multiplier
+        
+    except (ValueError, TypeError):
+        return float('inf')
 
 def is_goal_state(path, target_duration, max_cost):
-    if not path:
+    """Strict goal test with independent thresholds for duration and cost"""
+    if not path or max_cost <= 0 or target_duration <= 0:
         return False
+        
     try:
-        total_duration = sum(float(ex['duration_seconds']) for ex in path)
-        total_cost = sum(float(ex['cost']) for ex in path)
+        total_duration = sum(float(ex.get('duration_seconds', 0)) for ex in path)
+        total_cost = sum(float(ex.get('cost', 0)) for ex in path)
+        
         duration_ratio = total_duration / target_duration
         cost_ratio = total_cost / max_cost
-        return 0.9 <= duration_ratio <= 1.1 and 0.95 <= cost_ratio <= 1.05 and 1.8 <= duration_ratio + cost_ratio <= 2.2
+        
+        if not (0.9 <= duration_ratio <= 1.1) or not (0.95 <= cost_ratio <= 1.05):
+            return False
+            
+        combined_ratio = cost_ratio + duration_ratio
+        return 1.8 <= combined_ratio <= 2.2
+        
     except Exception:
         return False
 
-def a_star_search(initial_state, target_duration, max_cost, valid_exercises, allow_repeats=False):
-    frontier = [(0, 0, initial_state)]
-    explored = set()
+#ADD YOUR SEARCH ALGORITHM HERE 
+
+def heuristic(path, target_duration, max_cost):
+    """Estimate remaining effort based on duration and cost"""
+    total_duration = sum(ex.get('duration_seconds', 0) for ex in path)
+    total_cost = sum(ex.get('cost', 0) for ex in path)
+
+    remaining_duration = max(0, target_duration - total_duration)
+    remaining_cost = max(0, max_cost - total_cost)
+
+    return remaining_duration + remaining_cost * 10
+
+def astar_search(exercises, target_duration, level, max_cost):
+    """A* Search to build an optimal workout plan"""
+    start = []
+    frontier = []
+    heapq.heappush(frontier, (heuristic(start, target_duration, max_cost), start))
 
     while frontier:
-        f_score, g_score, current_path = heapq.heappop(frontier)
-        path_tuple = tuple(ex['name'] for ex in current_path)
-        if path_tuple in explored:
-            continue
-        explored.add(path_tuple)
+        _, path = heapq.heappop(frontier)
 
-        if is_goal_state(current_path, target_duration, max_cost):
-            return current_path
+        if is_goal_state(path, target_duration, max_cost):
+            return [ex['name'] for ex in path]
 
-        total_dur = sum(ex['duration_seconds'] for ex in current_path)
-        total_cost = sum(ex['cost'] for ex in current_path)
-
-        for exercise in valid_exercises:
-            if not allow_repeats and exercise['name'] in path_tuple:
+        for ex in exercises:
+            if ex in path:
                 continue
 
-            new_path = current_path + [exercise]
-            new_duration = total_dur + exercise['duration_seconds']
-            new_cost = total_cost + exercise['cost']
+            new_path = path + [ex]
+            cost_so_far = sum(e['cost'] for e in new_path)
+            duration_so_far = sum(e['duration_seconds'] for e in new_path)
 
-            if new_duration > target_duration * 1.1 or new_cost > max_cost * 1.05:
-                continue
+            if cost_so_far <= max_cost * 1.05 and duration_so_far <= target_duration * 1.1:
+                priority = (cost_so_far + duration_so_far) + heuristic(new_path, target_duration, max_cost)
+                heapq.heappush(frontier, (priority, new_path))
 
-            remaining_duration = target_duration - new_duration
+    return []
 
-            feasible = [ex for ex in valid_exercises if ex['duration_seconds'] <= remaining_duration]
-            avg_cost_per_sec = sum((ex['cost']/ex['duration_seconds']) for ex in feasible) / len(feasible) if feasible else 0
-            h_score = remaining_duration * avg_cost_per_sec * 0.5
-
-            heapq.heappush(frontier, (new_cost + h_score, new_cost, new_path))
-
-    return None
+# END YOUR SEARCH ALGORITHM HERE
 
 def display_exercise_plan(plan_names, target_duration, level):
-    exercises = [ex for ex in EXERCISES if ex['name'] in plan_names]
-    if not exercises:
+    """Display formatted exercise plan from names"""
+    if not plan_names:
         return "No valid exercise plan found matching all criteria"
-
+    
+    exercises = []
+    for name in plan_names:
+        ex = next((e for e in EXERCISES if e['name'] == name), None)
+        if ex:
+            exercises.append(ex)
+    
+    if not exercises:
+        return "Error: Could not find exercise details"
+        
     output = ["\n=== OPTIMAL EXERCISE PLAN ==="]
     total_duration = 0
     total_cost = 0
-
+    
     for i, ex in enumerate(exercises, 1):
-        main_group = next((g for g, ms in MUSCLE_GROUPS.items() if any(safe_lower(m) in map(safe_lower, ms) for m in ex['primaryMuscles'])), "Various")
-        output += [
-            f"\nExercise {i}: {ex['name']}",
-            f"  • Main Muscle Group: {main_group}",
-            f"  • Specific Muscles: {', '.join(ex['primaryMuscles'])}",
-            f"  • Equipment: {ex['equipment']}",
-            f"  • Level: {ex['level']}",
-            f"  • Duration: {ex['duration_seconds']:.0f}s",
-            f"  • Intensity: {ex['intensity']}",
-            f"  • Cost: {ex['cost']:.2f}"
-        ]
-        total_duration += ex['duration_seconds']
-        total_cost += ex['cost']
-
+        main_group = "Various"
+        ex_muscles = [safe_lower(m) for m in ex.get('primaryMuscles', [])]
+        for group, muscles in MUSCLE_GROUPS.items():
+            if any(safe_lower(m) in ex_muscles for m in muscles):
+                main_group = group
+                break
+        
+        output.append(f"\nExercise {i}: {ex.get('name', 'Unknown')}")
+        output.append(f"  • Main Muscle Group: {main_group}")
+        output.append(f"  • Specific Muscles: {', '.join(ex.get('primaryMuscles', ['Various']))}")
+        output.append(f"  • Equipment: {ex.get('equipment', 'Any')}")
+        output.append(f"  • Level: {ex.get('level', 'Any')}")
+        output.append(f"  • Duration: {ex.get('duration_seconds', 0):.0f}s")
+        output.append(f"  • Intensity: {ex.get('intensity', '?')}")
+        output.append(f"  • Cost: {ex.get('cost', 0):.2f}")
+        
+        total_duration += float(ex.get('duration_seconds', 0))
+        total_cost += float(ex.get('cost', 0))
+    
     max_cost = calculate_max_cost(target_duration, level)
-    ratio = (total_cost/max_cost) + (total_duration/target_duration) if max_cost > 0 else 0
-
-    output += [
-        "\n=== SUMMARY ===",
-        f"Total Duration: {total_duration:.0f}s ({total_duration/60:.1f} minutes)",
-        f"Target Duration: {target_duration:.0f}s",
-        f"Total Cost: {total_cost:.2f}",
-        f"Max Recommended Cost ({level}): {max_cost:.2f}",
-        f"Goal Ratio: {ratio:.3f} (Target: 1.900-2.000)"
-    ]
-
+    ratio = (total_cost/max_cost) + (total_duration/target_duration) if max_cost > 0 and target_duration > 0 else 0
+    
+    output.append("\n=== SUMMARY ===")
+    output.append(f"Total Duration: {total_duration:.0f}s ({total_duration/60:.1f} minutes)")
+    output.append(f"Target Duration: {target_duration:.0f}s")
+    output.append(f"Total Cost: {total_cost:.2f}")
+    output.append(f"Max Recommended Cost ({level}): {max_cost:.2f}")
+    output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.900-2.000)")
+    
     return '\n'.join(output)
 
 if __name__ == "__main__":
-    config = {
-        'equipments': ["dumbbell", "body only", "barbell"],
-        'level': "beginner",
-        'target_muscles': ["Back"],
-        'target_duration': 3300
-    }
+    try:
+        # Example configuration
+        config = {
+            'equipments': ["dumbbell", "body only", "barbell"],
+            'level': "beginner",
+            'target_muscles': ["Back"],
+            'target_duration': 3300  # 55 minutes
+        }
+        
+        filtered_exercises = filter_exercises(
+            config['equipments'], 
+            config['level'], 
+            config['target_muscles']
+        )
 
-    valid_exercises = filter_exercises(config['equipments'], config['level'], config['target_muscles'])
-    initial_plan = []
-    max_cost = calculate_max_cost(config['target_duration'], config['level'])
+        max_cost = calculate_max_cost(config['target_duration'], config['level'])
 
-    optimal_plan = a_star_search(initial_plan, config['target_duration'], max_cost, valid_exercises, allow_repeats=False)
+        plan = astar_search(
+            filtered_exercises,
+            config['target_duration'],
+            config['level'],
+            max_cost
+        )
 
-    if optimal_plan:
-        plan_names = [ex['name'] for ex in optimal_plan]
-        print(display_exercise_plan(plan_names, config['target_duration'], config['level']))
-    else:
-        print("No optimal workout plan found matching the criteria.")
+        result = display_exercise_plan(plan, config['target_duration'], config['level'])
+        print(result)
+
+    except Exception as e:
+        print(f"Error: {str(e)}")
+        sys.exit(1)
