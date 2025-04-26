@@ -181,15 +181,17 @@ def is_goal_state(path, target_duration, max_cost):
 
 #ADD YOUR SEARCH ALGORITHM HERE 
 
-def heuristic(path, target_duration, max_cost):
-    """Estimate remaining effort based on duration and cost"""
-    total_duration = sum(ex.get('duration_seconds', 0) for ex in path)
-    total_cost = sum(ex.get('cost', 0) for ex in path)
+def heuristic(current_plan, target_muscles, average_time_per_exercise=7):
+    # Find which muscles are still missing
+    muscles_covered = set()
+    for exercise in current_plan:
+        muscles_covered.update(exercise['muscles'])
 
-    remaining_duration = max(0, target_duration - total_duration)
-    remaining_cost = max(0, max_cost - total_cost)
+    remaining_muscles = target_muscles - muscles_covered
+    estimated_time_left = len(remaining_muscles) * average_time_per_exercise
 
-    return remaining_duration + remaining_cost * 10
+    return estimated_time_left
+
 
 def astar_search(exercises, target_duration, level, max_cost):
     """A* Search to build an optimal workout plan"""
