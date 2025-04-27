@@ -22,7 +22,7 @@ def load_exercises():
     """Safely load and validate exercise data with null checks"""
     try:
         base_dir = os.path.dirname(os.path.abspath(__file__))
-        json_path = os.path.join(base_dir, 'Dataset\exercises.json')
+        json_path = os.path.join(base_dir, 'Dataset/exercises.json')
         
         if not os.path.exists(json_path):
             raise FileNotFoundError(f"exercises.json not found at {json_path}")
@@ -171,27 +171,39 @@ def calculate_max_cost(duration, level):
     except (ValueError, TypeError):
         return float('inf')
 
+def objective_function(path, target_duration, max_cost):
+    if not path or target_duration <= 0 or max_cost <= 0:
+        return float('inf')
+
+    total_duration = sum(float(ex.get('duration_seconds', 0)) for ex in path)
+    total_cost = sum(float(ex.get('cost', 0)) for ex in path)
+
+    duration_ratio = total_duration / target_duration
+    cost_ratio = total_cost / max_cost
+
+    combined_ratio = duration_ratio + cost_ratio
+    return combined_ratio
+
+
 def is_goal_state(path, target_duration, max_cost):
-    """Strict goal test with independent thresholds for duration and cost"""
-    if not path or max_cost <= 0 or target_duration <= 0:
+    if not path:
         return False
-        
+
     try:
         total_duration = sum(float(ex.get('duration_seconds', 0)) for ex in path)
         total_cost = sum(float(ex.get('cost', 0)) for ex in path)
-        
-        # Independent thresholds (within 20% of target)
-        duration_ratio = total_duration / target_duration
-        cost_ratio = total_cost / max_cost
-        
-        # First check if both are within reasonable bounds
+
+        duration_ratio = total_duration / target_duration if target_duration > 0 else float('inf')
+        cost_ratio = total_cost / max_cost if max_cost > 0 else float('inf')
+
+        # First check if both are within individual bounds
         if not (0.9 <= duration_ratio <= 1.1) or not (0.95 <= cost_ratio <= 1.05):
             return False
-            
-        # Then check the combined ratio
-        combined_ratio = cost_ratio + duration_ratio
-        return 1.9 <= combined_ratio <= 2.1
-        
+
+        combined_ratio = objective_function(path, target_duration, max_cost)
+
+        return 1.8 <= combined_ratio <= 2.2
+
     except Exception:
         return False
 
