@@ -23,7 +23,7 @@ def load_exercises():
     """Safely load and validate exercise data with null checks"""
     try:
         base_dir = os.path.dirname(os.path.abspath(__file__))
-        json_path = os.path.join(base_dir, 'Dataset\\exercises.json')
+        json_path = os.path.join(base_dir, 'Dataset/exercises.json')
         
         if not os.path.exists(json_path):
             raise FileNotFoundError(f"exercises.json not found at {json_path}")
@@ -41,20 +41,30 @@ def load_exercises():
         
         validated_data = []
         for ex in data:
+            # Skip if missing required fields
             if not all(field in ex for field in required_fields):
                 continue
+            
+            # Skip if any required field is None
             if any(ex[field] is None for field in required_fields):
                 continue
+            
             try:
+                # Convert and validate numeric fields
                 ex['duration_seconds'] = float(ex['duration_seconds'])
                 ex['intensity'] = float(ex['intensity'])
                 ex['cost'] = float(ex['cost'])
+                
+                # Ensure primaryMuscles is a non-empty list
                 if not isinstance(ex['primaryMuscles'], list) or not ex['primaryMuscles']:
                     continue
+                    
                 validated_data.append(ex)
             except (ValueError, TypeError):
                 continue
+                
         return validated_data
+        
     except Exception as e:
         print(f"Error loading exercises: {str(e)}")
         sys.exit(1)
@@ -96,6 +106,7 @@ def filter_exercises(equipments, level, target_muscles):
     if not level or not target_muscles:
         return []
     
+    # Define all valid equipment types
     ALL_EQUIPMENTS = {
         "bands", "barbell", "body only", "cable", "dumbbell", 
         "e-z curl bar", "exercise ball", "foam roll", "kettlebells", 
@@ -107,23 +118,26 @@ def filter_exercises(equipments, level, target_muscles):
     norm_level = safe_lower(level)
     norm_muscles = [safe_lower(m) for m in expanded_muscles]
     
+    # Handle equipment selection
     if not equipments:
-        norm_equip = list(ALL_EQUIPMENTS)
+        norm_equip = list(ALL_EQUIPMENTS)  # If no equipment specified, use all
     else:
         norm_equip = [safe_lower(e) for e in equipments]
         if 'any' in norm_equip:
-            norm_equip = list(ALL_EQUIPMENTS)
+            norm_equip = list(ALL_EQUIPMENTS)  # 'any' means all equipment
         elif 'body only' not in norm_equip:
-            norm_equip.append('body only')
+            norm_equip.append('body only')  # Always include body only
     
     valid_exercises = []
     
     for ex in EXERCISES:
+        # Get exercise fields with null checks
         ex_equip = safe_lower(ex.get('equipment'))
         ex_level = safe_lower(ex.get('level'))
         ex_muscles = [safe_lower(m) for m in ex.get('primaryMuscles', [])]
         ex_intensity = ex.get('intensity', 0)
         
+        # Check filters
         if ex_equip not in norm_equip:
             continue
         if ex_level != norm_level:
@@ -151,81 +165,155 @@ def calculate_max_cost(duration, level):
         }
         
         norm_level = safe_lower(level) if level else 'beginner'
-        multiplier = level_multipliers.get(norm_level, 32)
+        multiplier = level_multipliers.get(norm_level, 32)  # Default to beginner
         
         return (duration / 500) * multiplier
         
     except (ValueError, TypeError):
         return float('inf')
 
+def objective_function(path, target_duration, max_cost):
+    if not path or target_duration <= 0 or max_cost <= 0:
+        return float('inf')
+
+    total_duration = sum(float(ex.get('duration_seconds', 0)) for ex in path)
+    total_cost = sum(float(ex.get('cost', 0)) for ex in path)
+
+    duration_ratio = total_duration / target_duration
+    cost_ratio = total_cost / max_cost
+
+    combined_ratio = duration_ratio + cost_ratio
+    return combined_ratio
+
+
 def is_goal_state(path, target_duration, max_cost):
-    """Strict goal test with independent thresholds for duration and cost"""
-    if not path or max_cost <= 0 or target_duration <= 0:
+    if not path:
         return False
-        
+
     try:
         total_duration = sum(float(ex.get('duration_seconds', 0)) for ex in path)
         total_cost = sum(float(ex.get('cost', 0)) for ex in path)
-        
-        duration_ratio = total_duration / target_duration
-        cost_ratio = total_cost / max_cost
-        
+
+        duration_ratio = total_duration / target_duration if target_duration > 0 else float('inf')
+        cost_ratio = total_cost / max_cost if max_cost > 0 else float('inf')
+
+        # First check if both are within individual bounds
         if not (0.9 <= duration_ratio <= 1.1) or not (0.95 <= cost_ratio <= 1.05):
             return False
-            
-        combined_ratio = cost_ratio + duration_ratio
+
+        combined_ratio = objective_function(path, target_duration, max_cost)
+
         return 1.8 <= combined_ratio <= 2.2
-        
+
     except Exception:
         return False
 
-#ADD YOUR SEARCH ALGORITHM HERE 
 
-def heuristic(current_plan, target_muscles, average_time_per_exercise=7):
-    # Find which muscles are still missing
-    muscles_covered = set()
-    for exercise in current_plan:
-        muscles_covered.update(exercise['muscles'])
+def heuristic(current_path, target_duration, max_cost, possible_exercises):
+    """
+    Estimates the minimum *number of additional exercises* needed to
+    potentially reach a goal state.
+    """
+    current_duration = sum(float(ex.get('duration_seconds', 0)) for ex in current_path)
+    current_cost = sum(float(ex.get('cost', 0)) for ex in current_path)
 
-    remaining_muscles = target_muscles - muscles_covered
-    estimated_time_left = len(remaining_muscles) * average_time_per_exercise
+    remaining_duration_needed = max(0, target_duration - current_duration)
+    remaining_cost_budget = max(0, max_cost - current_cost)
 
-    return estimated_time_left
+    if not possible_exercises:
+        return float('inf') # Cannot reach goal if no more exercises
+
+    relevant_exercises = [
+        ex for ex in possible_exercises
+        if ex.get('duration_seconds', 0) > 0 and ex.get('cost', 0) <= remaining_cost_budget
+    ]
+
+    if not relevant_exercises:
+        avg_duration = sum(ex.get('duration_seconds', 0) for ex in possible_exercises) / len(possible_exercises) if possible_exercises else 0
+        if avg_duration > 0:
+            return math.ceil(remaining_duration_needed / avg_duration)
+        else:
+            return float('inf')
+
+    best_exercise = max(relevant_exercises, key=lambda ex: ex.get('duration_seconds', 0), default=None)
+
+    if best_exercise:
+        return math.ceil(remaining_duration_needed / best_exercise.get('duration_seconds', 0))
+    else:
+        return float('inf')
 
 
-def astar_search(exercises, target_duration, level, max_cost):
-    """A* Search to build an optimal workout plan"""
-    start = []
-    frontier = []
-    heapq.heappush(frontier, (heuristic(start, target_duration, max_cost), start))
+def a_star_search(start_node, get_neighbors_func, heuristic_func, is_goal_func, target_duration, max_cost):
+    """
+    Implements the A* search algorithm for workout plan generation.
 
-    while frontier:
-        _, path = heapq.heappop(frontier)
+    Args:
+        start_node: The initial workout plan (an empty list).
+        get_neighbors_func: A function that takes a current workout plan
+                            and returns a list of next possible plans
+                            (by adding one valid exercise).
+        heuristic_func: A function that estimates the cost to reach the goal
+                        from a given workout plan.
+        is_goal_func: A function that checks if a workout plan is a goal state.
+        target_duration: The target duration for the workout.
+        max_cost: The maximum allowed cost for the workout.
 
-        if is_goal_state(path, target_duration, max_cost):
-            return [ex['name'] for ex in path]
+    Returns:
+        The best workout plan (a list of exercises) if found, otherwise None.
+    """
+    open_set = [(heuristic_func(start_node, target_duration, max_cost, EXERCISES), 0, start_node)]  # (f_score, g_score, current_path)
+    came_from = {}  # To reconstruct the path
+    g_score = defaultdict(lambda: float('inf'))
+    g_score[tuple(start_node)] = 0  # Cost from start node to itself is 0
 
-        for ex in exercises:
-            if ex in path:
-                continue
+    while open_set:
+        f_score, current_g_score, current_path = heapq.heappop(open_set)
 
-            new_path = path + [ex]
-            cost_so_far = sum(e['cost'] for e in new_path)
-            duration_so_far = sum(e['duration_seconds'] for e in new_path)
+        if is_goal_func(current_path, target_duration, max_cost):
+            return reconstruct_path(came_from, tuple(current_path))
 
-            if cost_so_far <= max_cost * 1.05 and duration_so_far <= target_duration * 1.1:
-                priority = (cost_so_far + duration_so_far) + heuristic(new_path, target_duration, max_cost)
-                heapq.heappush(frontier, (priority, new_path))
+        neighbors = get_neighbors_func(current_path)
 
-    return []
+        for neighbor_exercise in neighbors:
+            neighbor_path = current_path + [neighbor_exercise]
+            tentative_g_score = current_g_score + 1  # Cost of adding one exercise is 1
 
-# END YOUR SEARCH ALGORITHM HERE
+            if tentative_g_score < g_score[tuple(neighbor_path)]:
+                g_score[tuple(neighbor_path)] = tentative_g_score
+                f_score = tentative_g_score + heuristic_func(neighbor_path, target_duration, max_cost, EXERCISES)
+                heapq.heappush(open_set, (f_score, tentative_g_score, neighbor_path))
+                came_from[tuple(neighbor_path)] = tuple(current_path)
+
+    return None
+
+def get_neighbors(current_path):
+    """
+    Returns a list of possible next workout plans by adding one valid exercise
+    that hasn't already been used in the current plan.
+    """
+    neighbors = []
+    current_exercise_names = {ex['name'] for ex in current_path}
+    for exercise in filter_exercises(config['equipments'], config['level'], config['target_muscles']):
+        if exercise['name'] not in current_exercise_names:
+            neighbors.append(exercise)
+    return neighbors
+
+def reconstruct_path(came_from, current_node_tuple):
+    """
+    Reconstructs the path from the goal node back to the start node.
+    """
+    path = deque([list(current_node_tuple)])
+    while current_node_tuple in came_from:
+        current_node_tuple = came_from[current_node_tuple]
+        path.appendleft(list(current_node_tuple))
+    return path[0] # Return the final path (list of exercise dictionaries)
 
 def display_exercise_plan(plan_names, target_duration, level):
     """Display formatted exercise plan from names"""
     if not plan_names:
         return "No valid exercise plan found matching all criteria"
     
+    # Find the full exercise data for each name
     exercises = []
     for name in plan_names:
         ex = next((e for e in EXERCISES if e['name'] == name), None)
@@ -240,6 +328,7 @@ def display_exercise_plan(plan_names, target_duration, level):
     total_cost = 0
     
     for i, ex in enumerate(exercises, 1):
+        # Find main muscle group
         main_group = "Various"
         ex_muscles = [safe_lower(m) for m in ex.get('primaryMuscles', [])]
         for group, muscles in MUSCLE_GROUPS.items():
@@ -281,24 +370,6 @@ if __name__ == "__main__":
             'target_duration': 3300  # 55 minutes
         }
         
-        filtered_exercises = filter_exercises(
-            config['equipments'], 
-            config['level'], 
-            config['target_muscles']
-        )
-
-        max_cost = calculate_max_cost(config['target_duration'], config['level'])
-
-        plan = astar_search(
-            filtered_exercises,
-            config['target_duration'],
-            config['level'],
-            max_cost
-        )
-
-        result = display_exercise_plan(plan, config['target_duration'], config['level'])
-        print(result)
-
     except Exception as e:
         print(f"Error: {str(e)}")
         sys.exit(1)
