@@ -1,5 +1,6 @@
 from Dls_algorithm import dls_exercise_planner, display_exercise_plan , EXERCISES
 from days_division import generate_schedule
+from DFS_algorithim import dfs_exercise_planner, display_exercise_plan, EXERCISES
 import math
 
 def create_workout_schedule(selected_groups, days_per_week, minutes_per_day):
@@ -52,7 +53,7 @@ def generate_day_plan(muscle_group, target_duration):
     }
     
     # Get the plan names
-    plan_names = dls_exercise_planner(**config)
+    plan_names = dfs_exercise_planner(**config)
     
     if not plan_names:
         return {"error": f"No valid plan found for {muscle_group} with {target_duration} seconds"}
