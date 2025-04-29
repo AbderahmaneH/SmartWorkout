@@ -211,8 +211,7 @@ def is_goal_state(path, target_duration, max_cost):
 
 def heuristic(current_path, target_duration, max_cost, possible_exercises):
     """
-    Estimates the minimum *number of additional exercises* needed to
-    potentially reach a goal state.
+    Estimates the minimum number of additional exercises needed to potentially reach a goal state.
     """
     current_duration = sum(float(ex.get('duration_seconds', 0)) for ex in current_path)
     current_cost = sum(float(ex.get('cost', 0)) for ex in current_path)
