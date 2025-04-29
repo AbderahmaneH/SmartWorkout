@@ -5,6 +5,8 @@ import sys
 import math
 import heapq
 
+import time
+
 # Muscle group mapping
 MUSCLE_GROUPS = {
     "Chest": ["chest"],
@@ -207,8 +209,7 @@ def is_goal_state(path, target_duration, max_cost):
 
     except Exception:
         return False
-
-
+    
 def heuristic(current_path, target_duration, max_cost, possible_exercises):
     """
     Estimates the minimum number of additional exercises needed to potentially reach a goal state.
@@ -241,71 +242,69 @@ def heuristic(current_path, target_duration, max_cost, possible_exercises):
     else:
         return float('inf')
 
-
 def a_star_search(start_node, get_neighbors_func, heuristic_func, is_goal_func, target_duration, max_cost):
-    """
-    Implements the A* search algorithm for workout plan generation.
+    exercises = filter_exercises(config['equipments'], config['level'], config['target_muscles'])
+    exercises.sort(
+        key=lambda x: (
+            -x.get('intensity', 0),
+            abs(x.get('duration_seconds', 0) - target_duration/3)
+        )
+    )
+    initial_exercises = exercises[:min(50, len(exercises))] # Take the top 50 or fewer
 
-    Args:
-        start_node: The initial workout plan (an empty list).
-        get_neighbors_func: A function that takes a current workout plan
-                            and returns a list of next possible plans
-                            (by adding one valid exercise).
-        heuristic_func: A function that estimates the cost to reach the goal
-                        from a given workout plan.
-        is_goal_func: A function that checks if a workout plan is a goal state.
-        target_duration: The target duration for the workout.
-        max_cost: The maximum allowed cost for the workout.
-
-    Returns:
-        The best workout plan (a list of exercises) if found, otherwise None.
-    """
-    open_set = [(heuristic_func(start_node, target_duration, max_cost, EXERCISES), 0, start_node)]  # (f_score, g_score, current_path)
-    came_from = {}  # To reconstruct the path
+    open_set = []
+    came_from = {}
     g_score = defaultdict(lambda: float('inf'))
-    g_score[tuple(start_node)] = 0  # Cost from start node to itself is 0
+
+    for ex in initial_exercises:
+        initial_path = [ex]
+        initial_path_names = (ex['name'],)
+        g_score[initial_path_names] = 1
+        f_score = 1 + heuristic_func(initial_path, target_duration, max_cost, EXERCISES)
+        heapq.heappush(open_set, (f_score, 1, initial_path_names))
+        came_from[initial_path_names] = tuple() 
 
     while open_set:
-        f_score, current_g_score, current_path = heapq.heappop(open_set)
+        f_score, current_g_score, current_path_names = heapq.heappop(open_set)
+
+        current_path = [ex for ex in start_node if ex['name'] in current_path_names]
 
         if is_goal_func(current_path, target_duration, max_cost):
-            return reconstruct_path(came_from, tuple(current_path))
+            return reconstruct_path(came_from, current_path_names, start_node)
 
         neighbors = get_neighbors_func(current_path)
 
         for neighbor_exercise in neighbors:
-            neighbor_path = current_path + [neighbor_exercise]
-            tentative_g_score = current_g_score + 1  # Cost of adding one exercise is 1
+            neighbor_path_names = current_path_names + (neighbor_exercise['name'],)
+            neighbor_path = [ex for ex in start_node + [neighbor_exercise] if ex['name'] in neighbor_path_names]
 
-            if tentative_g_score < g_score[tuple(neighbor_path)]:
-                g_score[tuple(neighbor_path)] = tentative_g_score
+            tentative_g_score = current_g_score + 1
+
+            if tentative_g_score < g_score[neighbor_path_names]:
+                g_score[neighbor_path_names] = tentative_g_score
                 f_score = tentative_g_score + heuristic_func(neighbor_path, target_duration, max_cost, EXERCISES)
-                heapq.heappush(open_set, (f_score, tentative_g_score, neighbor_path))
-                came_from[tuple(neighbor_path)] = tuple(current_path)
+                heapq.heappush(open_set, (f_score, tentative_g_score, neighbor_path_names))
+                came_from[neighbor_path_names] = current_path_names
 
     return None
 
+def reconstruct_path(came_from, current_path_names, all_exercises):
+    path = []
+    while current_path_names in came_from:
+        previous_names = came_from[current_path_names]
+        added_exercise_name = next(name for name in current_path_names if name not in previous_names)
+        added_exercise = next(ex for ex in all_exercises if ex['name'] == added_exercise_name)
+        path.append(added_exercise)
+        current_path_names = previous_names
+    return path[::-1]
+
 def get_neighbors(current_path):
-    """
-    Returns a list of possible next workout plans by adding one valid exercise
-    that hasn't already been used in the current plan.
-    """
     neighbors = []
     current_exercise_names = {ex['name'] for ex in current_path}
     for exercise in filter_exercises(config['equipments'], config['level'], config['target_muscles']):
         if exercise['name'] not in current_exercise_names:
             neighbors.append(exercise)
     return neighbors
-
-def reconstruct_path(came_from, current_node_tuple):
-    """
-    Reconstructs the path from the goal node back to the start node.
-    """
-    path = deque([list(current_node_tuple)])
-    while current_node_tuple in came_from:
-        current_node_tuple = came_from[current_node_tuple]
-        path.appendleft(list(current_node_tuple))
-    return path[0] # Return the final path (list of exercise dictionaries)
 
 def display_exercise_plan(plan_names, target_duration, level):
     """Display formatted exercise plan from names"""
@@ -356,6 +355,8 @@ def display_exercise_plan(plan_names, target_duration, level):
     output.append(f"Total Cost: {total_cost:.2f}")
     output.append(f"Max Recommended Cost ({level}): {max_cost:.2f}")
     output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.900-2.000)")
+   
+
     
     return '\n'.join(output)
 
@@ -366,9 +367,42 @@ if __name__ == "__main__":
             'equipments': ["dumbbell", "body only", "barbell"],
             'level': "beginner",
             'target_muscles': ["Back"],
-            'target_duration': 3300  # 55 minutes
+            'target_duration': 2100  # 35 minutes
         }
+
         
+        initial_exercises = filter_exercises(config['equipments'], config['level'], config['target_muscles'])
+
+        """ 
+        print("Initial Exercises:")
+        for ex in initial_exercises:
+            print(f"- {ex['name']} ({ex['equipment']}, {ex['level']}, {ex['primaryMuscles']})")
+        if not initial_exercises:
+            print("No initial exercises found.")
+        """
+
+        # Run A* search
+        search_start_time = time.time()
+        optimal_plan = a_star_search(
+        start_node=initial_exercises, 
+        get_neighbors_func=get_neighbors,
+        heuristic_func=heuristic,
+        is_goal_func=is_goal_state,
+        target_duration=config['target_duration'],
+        max_cost=calculate_max_cost(config['target_duration'], config['level'])
+)
+        search_end_time = time.time()
+        search_time =search_end_time - search_start_time
+        
+
+        if optimal_plan:
+            plan_names = [ex['name'] for ex in optimal_plan]
+            print(display_exercise_plan(plan_names, config['target_duration'], config['level']))
+        else:
+            print("No optimal workout plan found within the search constraints.")
+
+        print( "Search Time = " ,search_time)
+
     except Exception as e:
-        print(f"Error: {str(e)}")
+        print(f"Error in main execution: {str(e)}")
         sys.exit(1)
