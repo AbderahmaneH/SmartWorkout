@@ -212,12 +212,12 @@ def is_goal_state(path, target_duration, max_cost):
         cost_ratio = total_cost / max_cost if max_cost > 0 else float('inf')
 
         # First check if both are within individual bounds
-        if not (0.75 <= duration_ratio <= 1.25) or not (0.85 <= cost_ratio <= 1.15):
+        if not (0.8 <= duration_ratio <= 1.1) or not (0.9 <= cost_ratio <= 1.2):
             return False
 
         combined_ratio = objective_function(path, target_duration, max_cost)
 
-        return 1.6 <= combined_ratio <= 2.4
+        return 1.7 <= combined_ratio <= 2.3
 
     except Exception:
         return False
@@ -387,7 +387,7 @@ def display_exercise_plan(plan_names, target_duration, level):
     output.append(f"Target Duration: {target_duration:.0f}s")
     output.append(f"Total Cost: {total_cost:.2f}")
     output.append(f"Max Recommended Cost ({level}): {max_cost:.2f}")
-    output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.600-2.400)") # Updated target
+    output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.700-2.300)") # Updated target
 
     return '\n'.join(output)
 
