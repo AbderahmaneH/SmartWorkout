@@ -202,7 +202,7 @@ def is_goal_state(path, target_duration, max_cost):
 
         combined_ratio = objective_function(path, target_duration, max_cost)
 
-        return 1.8 <= combined_ratio <= 2.2
+        return 1.9 <= combined_ratio <= 2.1
 
     except Exception:
         return False
@@ -222,7 +222,7 @@ def display_exercise_plan(plan_names, target_duration, level):
     if not exercises:
         return "Error: Could not find exercise details"
         
-    output = ["\n=== OPTIMAL EXERCISE PLAN ==="]
+    output = []
     total_duration = 0
     total_cost = 0
     

@@ -1,0 +1,304 @@
+=== WORKOUT SCHEDULE GENERATION ===
+
+
+########## Week 1 ##########
+
+
+-- Day 1 --
+
+== LEGS (2571s) ==
+
+Exercise 1: Knee Tuck Jump
+  • Main Muscle Group: Legs
+  • Specific Muscles: hamstrings
+  • Equipment: body only
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 2.0
+  • Cost: 32.00
+
+Exercise 2: Sandbag Load
+  • Main Muscle Group: Legs
+  • Specific Muscles: quadriceps
+  • Equipment: other
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 50.00
+
+Exercise 3: Clean Deadlift
+  • Main Muscle Group: Legs
+  • Specific Muscles: hamstrings
+  • Equipment: barbell
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 44.00
+
+Exercise 4: Thigh Adductor
+  • Main Muscle Group: Legs
+  • Specific Muscles: adductors
+  • Equipment: machine
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 3.0
+  • Cost: 34.00
+
+Exercise 5: Single Leg Glute Bridge
+  • Main Muscle Group: Legs
+  • Specific Muscles: glutes
+  • Equipment: body only
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 2.0
+  • Cost: 24.00
+
+=== SUMMARY ===
+Total Duration: 2502s (41.7 minutes)
+Target Duration: 2571s
+Total Cost: 184.00
+Max Recommended Cost (beginner): 164.57
+Goal Ratio: 2.091 (Target: 1.900-2.100)
+
+== CORE (1029s) ==
+
+Exercise 1: Rope Crunch
+  • Main Muscle Group: Core
+  • Specific Muscles: abdominals
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 3.0
+  • Cost: 32.00
+
+Exercise 2: Sledgehammer Swings
+  • Main Muscle Group: Core
+  • Specific Muscles: abdominals
+  • Equipment: other
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 42.00
+
+=== SUMMARY ===
+Total Duration: 972s (16.2 minutes)
+Target Duration: 1029s
+Total Cost: 74.00
+Max Recommended Cost (beginner): 65.83
+Goal Ratio: 2.069 (Target: 1.900-2.100)
+
+-- Day 2 --
+
+== CHEST (3600s) ==
+
+Exercise 1: Standing Cable Chest Press
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 36.00
+
+Exercise 2: Svend Press
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: other
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 3: Heavy Bag Thrust
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: other
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 4: Front Raise And Pullover
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: barbell
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 5: Chest Push with Run Release
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: medicine ball
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 6: Chest Push (single response)
+  • Main Muscle Group: Chest
+  • Specific Muscles: chest
+  • Equipment: medicine ball
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+=== SUMMARY ===
+Total Duration: 3348s (55.8 minutes)
+Target Duration: 3600s
+Total Cost: 226.00
+Max Recommended Cost (beginner): 230.40
+Goal Ratio: 1.911 (Target: 1.900-2.100)
+
+########## Week 2 ##########
+
+
+-- Day 1 --
+
+== BACK (3600s) ==
+
+Exercise 1: Underhand Cable Pulldowns
+  • Main Muscle Group: Back
+  • Specific Muscles: lats
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 2: Dumbbell Incline Row
+  • Main Muscle Group: Back
+  • Specific Muscles: middle back
+  • Equipment: dumbbell
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 40.00
+
+Exercise 3: Bent Over One-Arm Long Bar Row
+  • Main Muscle Group: Back
+  • Specific Muscles: middle back
+  • Equipment: barbell
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 40.00
+
+Exercise 4: Wide-Grip Lat Pulldown
+  • Main Muscle Group: Back
+  • Specific Muscles: lats
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 5: Seated Cable Rows
+  • Main Muscle Group: Back
+  • Specific Muscles: middle back
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 6: One-Arm Dumbbell Row
+  • Main Muscle Group: Back
+  • Specific Muscles: middle back
+  • Equipment: dumbbell
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+=== SUMMARY ===
+Total Duration: 3348s (55.8 minutes)
+Target Duration: 3600s
+Total Cost: 232.00
+Max Recommended Cost (beginner): 230.40
+Goal Ratio: 1.937 (Target: 1.900-2.100)
+
+-- Day 2 --
+
+== SHOULDERS (2160s) ==
+
+Exercise 1: Straight Raises on Incline Bench
+  • Main Muscle Group: Shoulders
+  • Specific Muscles: shoulders
+  • Equipment: barbell
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 3.0
+  • Cost: 34.00
+
+Exercise 2: Sled Overhead Backward Walk
+  • Main Muscle Group: Shoulders
+  • Specific Muscles: shoulders
+  • Equipment: other
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 3: Medicine Ball Scoop Throw
+  • Main Muscle Group: Shoulders
+  • Specific Muscles: shoulders
+  • Equipment: medicine ball
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+Exercise 4: Low Pulley Row To Neck
+  • Main Muscle Group: Shoulders
+  • Specific Muscles: shoulders
+  • Equipment: cable
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 38.00
+
+=== SUMMARY ===
+Total Duration: 2088s (34.8 minutes)
+Target Duration: 2160s
+Total Cost: 148.00
+Max Recommended Cost (beginner): 138.24
+Goal Ratio: 2.037 (Target: 1.900-2.100)
+
+== ARMS (1440s) ==
+
+Exercise 1: Sled Overhead Triceps Extension
+  • Main Muscle Group: Arms
+  • Specific Muscles: triceps
+  • Equipment: other
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 3.0
+  • Cost: 32.00
+
+Exercise 2: Supine Chest Throw
+  • Main Muscle Group: Arms
+  • Specific Muscles: triceps
+  • Equipment: medicine ball
+  • Level: beginner
+  • Duration: 558s
+  • Intensity: 3.0
+  • Cost: 36.00
+
+Exercise 3: Standing One-Arm Dumbbell Triceps Extension
+  • Main Muscle Group: Arms
+  • Specific Muscles: triceps
+  • Equipment: dumbbell
+  • Level: beginner
+  • Duration: 414s
+  • Intensity: 3.0
+  • Cost: 36.00
+
+=== SUMMARY ===
+Total Duration: 1386s (23.1 minutes)
+Target Duration: 1440s
+Total Cost: 104.00
+Max Recommended Cost (beginner): 92.16
+Goal Ratio: 2.091 (Target: 1.900-2.100)
