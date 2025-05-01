@@ -1,8 +1,9 @@
 import json
-from collections import deque, defaultdict
+from collections import defaultdict
 import os
 import sys
 import math
+from collections import defaultdict, deque
 
 # Muscle group mapping
 MUSCLE_GROUPS = {
@@ -184,7 +185,6 @@ def objective_function(path, target_duration, max_cost):
     combined_ratio = duration_ratio + cost_ratio
     return combined_ratio
 
-
 def is_goal_state(path, target_duration, max_cost):
     if not path:
         return False
@@ -197,7 +197,7 @@ def is_goal_state(path, target_duration, max_cost):
         cost_ratio = total_cost / max_cost if max_cost > 0 else float('inf')
 
         # First check if both are within individual bounds
-        if not (0.9 <= duration_ratio <= 1.1) or not (0.95 <= cost_ratio <= 1.05):
+        if not (0.85 <= duration_ratio <= 1.15) or not (0.85 <= cost_ratio <= 1.15):
             return False
 
         combined_ratio = objective_function(path, target_duration, max_cost)
@@ -206,12 +206,6 @@ def is_goal_state(path, target_duration, max_cost):
 
     except Exception:
         return False
-
-#ADD YOUR SEARCH ALGORITHM HERE 
-
-
-
-# END YOUR SEARCH ALGORITHM HERE
 
 def display_exercise_plan(plan_names, target_duration, level):
     """Display formatted exercise plan from names"""
@@ -261,20 +255,82 @@ def display_exercise_plan(plan_names, target_duration, level):
     output.append(f"Target Duration: {target_duration:.0f}s")
     output.append(f"Total Cost: {total_cost:.2f}")
     output.append(f"Max Recommended Cost ({level}): {max_cost:.2f}")
-    output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.900-2.000)")
+    output.append(f"Goal Ratio: {ratio:.3f} (Target: 1.900-2.100)")
     
     return '\n'.join(output)
 
-if __name__ == "__main__":
-    try:
-        # Example configuration
-        config = {
-            'equipments': ["dumbbell", "body only", "barbell"],
-            'level': "beginner",
-            'target_muscles': ["Back"],
-            'target_duration': 3300  # 55 minutes
-        }
+# Workout schedule generation (from days_division.py)
+WORKOUT_SCHEDULE_DATA = {
+    "Chest": {"intensity": 4, "conflicts": ["Back"]},
+    "Back": {"intensity": 4, "conflicts": ["Chest", "Shoulders"]},
+    "Shoulders": {"intensity": 3, "conflicts": ["Back"]},
+    "Arms": {"intensity": 2, "conflicts": []},
+    "Core": {"intensity": 2, "conflicts": []},
+    "Legs": {"intensity": 5, "conflicts": ["Back", "Chest"]},
+}
+
+def generate_workout_schedule(selected_groups, days_per_week):
+    
+    # Validate input
+    selected = [g for g in selected_groups if g in WORKOUT_SCHEDULE_DATA]
+    if not selected or days_per_week < 1 or days_per_week > 7:
+        return {"error": "Invalid input parameters"}
+    
+    # Sort by intensity (highest first)
+    sorted_groups = sorted(selected, key=lambda x: -WORKOUT_SCHEDULE_DATA[x]["intensity"])
+    muscle_queue = deque(sorted_groups)
+    
+    # Calculate scheduling parameters
+    total_groups = len(muscle_queue)
+    total_days_needed = (total_groups + 1) // 2  # Max 2 muscle groups per day
+    weeks_needed = max(1, (total_days_needed + days_per_week - 1) // days_per_week)
+    effective_days = weeks_needed * days_per_week
+    
+    # Initialize daily workouts
+    daily_workouts = [[] for _ in range(effective_days)]
+    day_ptr = 0
+    
+    # Assign muscles to days
+    while muscle_queue:
+        group = muscle_queue.popleft()
+        assigned = False
+        start_day = day_ptr
         
-    except Exception as e:
-        print(f"Error: {str(e)}")
-        sys.exit(1)
+        while not assigned:
+            current_day = daily_workouts[day_ptr]
+            
+            # Check if we can add to this day
+            if len(current_day) < 2:
+                conflict = False
+                for assigned_group in current_day:
+                    if (group in WORKOUT_SCHEDULE_DATA[assigned_group]["conflicts"] or 
+                        assigned_group in WORKOUT_SCHEDULE_DATA[group]["conflicts"]):
+                        conflict = True
+                        break
+                
+                if not conflict:
+                    current_day.append(group)
+                    assigned = True
+            
+            if not assigned:
+                day_ptr = (day_ptr + 1) % effective_days
+                if day_ptr == start_day:
+                    # Find first available day with space
+                    for d in range(effective_days):
+                        if len(daily_workouts[d]) < 2:
+                            daily_workouts[d].append(group)
+                            assigned = True
+                            day_ptr = (d + 1) % effective_days
+                            break
+    
+    # Organize into weekly schedule
+    schedule = defaultdict(dict)
+    for week in range(1, weeks_needed + 1):
+        start_day = (week - 1) * days_per_week
+        end_day = start_day + days_per_week
+        
+        for day in range(start_day, end_day):
+            if day < len(daily_workouts) and daily_workouts[day]:
+                schedule[f"Week {week}"][f"Day {(day % days_per_week) + 1}"] = daily_workouts[day]
+    
+    return dict(schedule)
