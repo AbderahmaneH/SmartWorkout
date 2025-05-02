@@ -4,6 +4,7 @@ from utility_functions import generate_workout_schedule, display_exercise_plan, 
 from dls import dls_exercise_planner
 from astar import a_star_exercise_planner
 from dfs import dfs_exercise_planner
+from csp import csp_exercise_planner
 from hillclimbing import hill_climbing_exercise_planner
 
 def select_algorithm(name):
@@ -16,12 +17,14 @@ def select_algorithm(name):
         return dfs_exercise_planner
     elif name == 'hill':
         return hill_climbing_exercise_planner
+    elif name == 'csp':
+        return csp_exercise_planner
     else:
         raise ValueError("Unknown algorithm selected")
 
 def main():
     # Default user input
-    days_per_week = 2
+    days_per_week = 3
     duration_minutes = 60
     duration_seconds = duration_minutes * 60
     target_level = 'beginner'
@@ -29,7 +32,7 @@ def main():
     target_muscles = ['Chest', 'Back', 'Shoulders', 'Arms', 'Core', 'Legs']
 
     # Prompt algorithm
-    algo_name = input("Which search algorithm do you want to use? (dls / astar / dfs / hill): ")
+    algo_name = input("Which search algorithm do you want to use? (dls / astar / dfs / hill / csp): ")
     try:
         search_fn = select_algorithm(algo_name)
     except ValueError as e:
