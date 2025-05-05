@@ -1,4 +1,0 @@
-Level : Beginner / Intermediate / Expert
-Equipments : Dataset\muscles_equipments.py
-Workout Parts : Chest / Legs / Back / Shoulders / Arms / Core
-Duration : Days Per Week -> Hours Per Day
