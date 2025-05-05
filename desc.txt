@@ -1,6 +1,6 @@
 {
   "cell_type": "markdown",
-  "id": "a_star_strategy",
+  "id": "c665dfcf",
   "metadata": {},
   "source": [
     "### A* Search Strategy Description\n",
