@@ -24,7 +24,7 @@
     "id": "3_4_Sit-Up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "90/90 Hamstring",
@@ -52,7 +52,7 @@
     "id": "90_90_Hamstring",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Ab Crunch Machine",
@@ -215,7 +215,7 @@
     "id": "Air_Bike",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "All Fours Quad Stretch",
@@ -242,7 +242,7 @@
     "id": "All_Fours_Quad_Stretch",
     "duration_seconds": 486,
     "intensity": 3,
-    "cost": 31
+    "cost": 33
   },
   {
     "name": "Alternate Hammer Curl",
@@ -299,7 +299,7 @@
     "id": "Alternate_Heel_Touchers",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Alternate Incline Dumbbell Curl",
@@ -477,7 +477,7 @@
     "id": "Alternating_Hang_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Alternating Kettlebell Press",
@@ -563,7 +563,7 @@
     "id": "Alternating_Renegade_Row",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "Ankle Circles",
@@ -819,7 +819,7 @@
     "id": "Atlas_Stones",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Axle Deadlift",
@@ -852,7 +852,7 @@
     "id": "Axle_Deadlift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Back Flyes - With Bands",
@@ -1223,7 +1223,7 @@
     "id": "Barbell_Ab_Rollout_-_On_Knees",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Barbell Bench Press - Medium Grip",
@@ -1344,7 +1344,7 @@
     "id": "Barbell_Deadlift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Barbell Full Squat",
@@ -1882,7 +1882,7 @@
     "id": "Barbell_Squat_To_A_Bench",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Barbell Step Ups",
@@ -2057,7 +2057,7 @@
     "id": "Bench_Dips",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Bench Jump",
@@ -2088,7 +2088,7 @@
     "id": "Bench_Jump",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 40
+    "cost": 42
   },
   {
     "name": "Bench Press - Powerlifting",
@@ -2181,7 +2181,7 @@
     "id": "Bench_Press_with_Chains",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Bench Sprint",
@@ -2302,7 +2302,7 @@
     "id": "Bent-Knee_Hip_Raise",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Bent Over Barbell Row",
@@ -2545,7 +2545,7 @@
     "id": "Bent_Press",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Bicycling",
@@ -2660,7 +2660,7 @@
     "id": "Body-Up",
     "duration_seconds": 414,
     "intensity": 3,
-    "cost": 33
+    "cost": 35
   },
   {
     "name": "Body Tricep Press",
@@ -2687,7 +2687,7 @@
     "id": "Body_Tricep_Press",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Bodyweight Flyes",
@@ -2774,7 +2774,7 @@
     "id": "Bodyweight_Squat",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Bodyweight Walking Lunge",
@@ -2888,7 +2888,7 @@
     "id": "Bottoms_Up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Box Jump (Multiple Response)",
@@ -3017,7 +3017,7 @@
     "id": "Box_Squat_with_Bands",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Box Squat with Chains",
@@ -3051,7 +3051,7 @@
     "id": "Box_Squat_with_Chains",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Brachialis-SMR",
@@ -3132,7 +3132,7 @@
     "id": "Butt-Ups",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Butt Lift (Bridge)",
@@ -3159,7 +3159,7 @@
     "id": "Butt_Lift_Bridge",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Butterfly",
@@ -4615,7 +4615,7 @@
     "id": "Chin-Up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Chin To Chest Stretch",
@@ -4674,7 +4674,7 @@
     "id": "Circus_Bell",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Clean",
@@ -4710,7 +4710,7 @@
     "id": "Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Clean Deadlift",
@@ -4838,7 +4838,7 @@
     "id": "Clean_and_Jerk",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Clean and Press",
@@ -4878,7 +4878,7 @@
     "id": "Clean_and_Press",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Clean from Blocks",
@@ -4941,7 +4941,7 @@
     "id": "Clock_Push-Up",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 38
+    "cost": 40
   },
   {
     "name": "Close-Grip Barbell Bench Press",
@@ -5151,7 +5151,7 @@
     "id": "Close-Grip_Push-Up_off_of_a_Dumbbell",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 40
+    "cost": 42
   },
   {
     "name": "Close-Grip Standing Barbell Curl",
@@ -5205,7 +5205,7 @@
     "id": "Cocoons",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Conan's Wheel",
@@ -5237,7 +5237,7 @@
     "id": "Conans_Wheel",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Concentration Curls",
@@ -5293,7 +5293,7 @@
     "id": "Cross-Body_Crunch",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Cross Body Hammer Curl",
@@ -5436,7 +5436,7 @@
     "id": "Crunch_-_Hands_Overhead",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Crunch - Legs On Exercise Ball",
@@ -5465,7 +5465,7 @@
     "id": "Crunch_-_Legs_On_Exercise_Ball",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Crunches",
@@ -5493,7 +5493,7 @@
     "id": "Crunches",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Cuban Press",
@@ -5580,7 +5580,7 @@
     "id": "Dead_Bug",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Deadlift with Bands",
@@ -5612,7 +5612,7 @@
     "id": "Deadlift_with_Bands",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Deadlift with Chains",
@@ -5645,7 +5645,7 @@
     "id": "Deadlift_with_Chains",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Decline Barbell Bench Press",
@@ -5736,7 +5736,7 @@
     "id": "Decline_Crunch",
     "duration_seconds": 414,
     "intensity": 3,
-    "cost": 29
+    "cost": 31
   },
   {
     "name": "Decline Dumbbell Bench Press",
@@ -5876,7 +5876,7 @@
     "id": "Decline_Oblique_Crunch",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Decline Push-Up",
@@ -5932,7 +5932,7 @@
     "id": "Decline_Reverse_Crunch",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Decline Smith Press",
@@ -5994,7 +5994,7 @@
     "id": "Deficit_Deadlift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Depth Jump Leap",
@@ -6114,7 +6114,7 @@
     "id": "Dips_-_Triceps_Version",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Donkey Calf Raises",
@@ -6174,7 +6174,7 @@
     "id": "Double_Kettlebell_Alternating_Hang_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Double Kettlebell Jerk",
@@ -6265,7 +6265,7 @@
     "id": "Double_Kettlebell_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Double Kettlebell Windmill",
@@ -6328,7 +6328,7 @@
     "id": "Double_Leg_Butt_Kick",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 32
+    "cost": 34
   },
   {
     "name": "Downward Facing Balance",
@@ -6562,7 +6562,7 @@
     "id": "Dumbbell_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Dumbbell Floor Press",
@@ -7437,7 +7437,7 @@
     "id": "Elbow_to_Knee",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Elbows Back",
@@ -7772,7 +7772,7 @@
     "id": "Farmers_Walk",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Fast Skipping",
@@ -7803,7 +7803,7 @@
     "id": "Fast_Skipping",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 32
+    "cost": 34
   },
   {
     "name": "Finger Curls",
@@ -7885,7 +7885,7 @@
     "id": "Flat_Bench_Leg_Pull-In",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Flat Bench Lying Leg Raise",
@@ -7911,7 +7911,7 @@
     "id": "Flat_Bench_Lying_Leg_Raise",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Flexor Incline Dumbbell Curls",
@@ -8054,7 +8054,7 @@
     "id": "Flutter_Kicks",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Foot-SMR",
@@ -8109,7 +8109,7 @@
     "id": "Forward_Drag_with_Press",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Frankenstein Squat",
@@ -8172,7 +8172,7 @@
     "id": "Freehand_Jump_Squat",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 40
+    "cost": 42
   },
   {
     "name": "Frog Hops",
@@ -8229,7 +8229,7 @@
     "id": "Frog_Sit-Ups",
     "duration_seconds": 414,
     "intensity": 3,
-    "cost": 29
+    "cost": 31
   },
   {
     "name": "Front Barbell Squat",
@@ -8261,7 +8261,7 @@
     "id": "Front_Barbell_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Front Barbell Squat To A Bench",
@@ -8293,7 +8293,7 @@
     "id": "Front_Barbell_Squat_To_A_Bench",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Front Box Jump",
@@ -8462,7 +8462,7 @@
     "id": "Front_Leg_Raises",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Front Plate Raise",
@@ -8718,7 +8718,7 @@
     "id": "Glute_Kickback",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Goblet Squat",
@@ -8835,7 +8835,7 @@
     "id": "Gorilla_Chin_Crunch",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 38
+    "cost": 40
   },
   {
     "name": "Groin and Back Stretch",
@@ -8885,7 +8885,7 @@
     "id": "Groiners",
     "duration_seconds": 486,
     "intensity": 4,
-    "cost": 34
+    "cost": 36
   },
   {
     "name": "Hack Squat",
@@ -9056,7 +9056,7 @@
     "id": "Handstand_Push-Ups",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 44
+    "cost": 46
   },
   {
     "name": "Hang Clean",
@@ -9089,7 +9089,7 @@
     "id": "Hang_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Hang Clean - Below the Knees",
@@ -9123,7 +9123,7 @@
     "id": "Hang_Clean_-_Below_the_Knees",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Hang Snatch",
@@ -9158,7 +9158,7 @@
     "id": "Hang_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Hang Snatch - Below Knees",
@@ -9193,7 +9193,7 @@
     "id": "Hang_Snatch_-_Below_Knees",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Hanging Bar Good Morning",
@@ -9249,7 +9249,7 @@
     "id": "Hanging_Leg_Raise",
     "duration_seconds": 414,
     "intensity": 5,
-    "cost": 42
+    "cost": 44
   },
   {
     "name": "Hanging Pike",
@@ -9276,7 +9276,7 @@
     "id": "Hanging_Pike",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 42
+    "cost": 44
   },
   {
     "name": "Heaving Snatch Balance",
@@ -9308,7 +9308,7 @@
     "id": "Heaving_Snatch_Balance",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Heavy Bag Thrust",
@@ -9390,7 +9390,7 @@
     "id": "Hip_Circles_prone",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Hip Extension with Bands",
@@ -9621,7 +9621,7 @@
     "id": "Hyperextensions_With_No_Hyperextension_Bench",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 38
+    "cost": 40
   },
   {
     "name": "IT Band and Glute Stretch",
@@ -9697,7 +9697,7 @@
     "id": "Inchworm",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Incline Barbell Triceps Extension",
@@ -10047,7 +10047,7 @@
     "id": "Incline_Push-Up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Incline Push-Up Close-Grip",
@@ -10077,7 +10077,7 @@
     "id": "Incline_Push-Up_Close-Grip",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Incline Push-Up Depth Jump",
@@ -10137,7 +10137,7 @@
     "id": "Incline_Push-Up_Medium",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Incline Push-Up Reverse Grip",
@@ -10168,7 +10168,7 @@
     "id": "Incline_Push-Up_Reverse_Grip",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Incline Push-Up Wide",
@@ -10199,7 +10199,7 @@
     "id": "Incline_Push-Up_Wide",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Intermediate Groin Stretch",
@@ -10360,7 +10360,7 @@
     "id": "Iron_Cross",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Iron Crosses (stretch)",
@@ -10415,7 +10415,7 @@
     "id": "Isometric_Chest_Squeezes",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Isometric Neck Exercise - Front And Back",
@@ -10442,7 +10442,7 @@
     "id": "Isometric_Neck_Exercise_-_Front_And_Back",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Isometric Neck Exercise - Sides",
@@ -10469,7 +10469,7 @@
     "id": "Isometric_Neck_Exercise_-_Sides",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Isometric Wipers",
@@ -10499,7 +10499,7 @@
     "id": "Isometric_Wipers",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "JM Press",
@@ -10555,7 +10555,7 @@
     "id": "Jackknife_Sit-Up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Janda Sit-Up",
@@ -10581,7 +10581,7 @@
     "id": "Janda_Sit-Up",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Jefferson Squats",
@@ -10737,7 +10737,7 @@
     "id": "Keg_Load",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Kettlebell Arnold Press",
@@ -10968,7 +10968,7 @@
     "id": "Kettlebell_Pistol_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Kettlebell Seated Press",
@@ -11207,7 +11207,7 @@
     "id": "Kipping_Muscle_Up",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Knee Across The Body",
@@ -11262,7 +11262,7 @@
     "id": "Knee_Circles",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Knee/Hip Raise On Parallel Bars",
@@ -11320,7 +11320,7 @@
     "id": "Knee_Tuck_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 32
+    "cost": 34
   },
   {
     "name": "Kneeling Arm Drill",
@@ -11516,7 +11516,7 @@
     "id": "Kneeling_Jump_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Kneeling Single-Arm High Pulley Row",
@@ -11639,7 +11639,7 @@
     "id": "Landmine_Linear_Jammer",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Lateral Bound",
@@ -11672,7 +11672,7 @@
     "id": "Lateral_Bound",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 32
+    "cost": 34
   },
   {
     "name": "Lateral Box Jump",
@@ -11895,7 +11895,7 @@
     "id": "Leg_Lift",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Leg Press",
@@ -11952,7 +11952,7 @@
     "id": "Leg_Pull-In",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Leverage Chest Press",
@@ -12300,7 +12300,7 @@
     "id": "Log_Lift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "London Bridges",
@@ -12489,7 +12489,7 @@
     "id": "Lower_Back_Curl",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Lunge Pass Through",
@@ -12742,7 +12742,7 @@
     "id": "Lying_Crossover",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 42
+    "cost": 44
   },
   {
     "name": "Lying Dumbbell Tricep Extension",
@@ -12851,7 +12851,7 @@
     "id": "Lying_Glute",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 44
+    "cost": 46
   },
   {
     "name": "Lying Hamstring",
@@ -13015,7 +13015,7 @@
     "id": "Lying_Prone_Quadriceps",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 42
+    "cost": 44
   },
   {
     "name": "Lying Rear Delt Raise",
@@ -13438,7 +13438,7 @@
     "id": "Mixed_Grip_Chin",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Monster Walk",
@@ -13584,7 +13584,7 @@
     "id": "Muscle_Up",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Narrow Stance Hack Squats",
@@ -13711,7 +13711,7 @@
     "id": "Natural_Glute_Ham_Raise",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 40
+    "cost": 42
   },
   {
     "name": "Neck-SMR",
@@ -13794,7 +13794,7 @@
     "id": "Oblique_Crunches",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Oblique Crunches - On The Floor",
@@ -13821,7 +13821,7 @@
     "id": "Oblique_Crunches_-_On_The_Floor",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Olympic Squat",
@@ -14275,7 +14275,7 @@
     "id": "One-Arm_Kettlebell_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "One-Arm Kettlebell Split Jerk",
@@ -14336,7 +14336,7 @@
     "id": "One-Arm_Kettlebell_Split_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "One-Arm Kettlebell Swings",
@@ -14483,7 +14483,7 @@
     "id": "One-Arm_Overhead_Kettlebell_Squats",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "One-Arm Side Deadlift",
@@ -14518,7 +14518,7 @@
     "id": "One-Arm_Side_Deadlift",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "One-Arm Side Laterals",
@@ -14633,7 +14633,7 @@
     "id": "One_Arm_Chin-Up",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "One Arm Dumbbell Bench Press",
@@ -14927,7 +14927,7 @@
     "id": "One_Leg_Barbell_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Open Palm Kettlebell Clean",
@@ -14957,7 +14957,7 @@
     "id": "Open_Palm_Kettlebell_Clean",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Otis-Up",
@@ -15104,7 +15104,7 @@
     "id": "Overhead_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Overhead Stretch",
@@ -15160,7 +15160,7 @@
     "id": "Overhead_Triceps",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 44
+    "cost": 46
   },
   {
     "name": "Pallof Press",
@@ -15554,7 +15554,7 @@
     "id": "Plank",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Plate Pinch",
@@ -15696,7 +15696,7 @@
     "id": "Plyo_Kettlebell_Pushups",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Plyo Push-up",
@@ -15727,7 +15727,7 @@
     "id": "Plyo_Push-up",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Posterior Tibialis Stretch",
@@ -15807,7 +15807,7 @@
     "id": "Power_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "Power Clean from Blocks",
@@ -15870,7 +15870,7 @@
     "id": "Power_Jerk",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Power Partials",
@@ -15932,7 +15932,7 @@
     "id": "Power_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Power Snatch from Blocks",
@@ -15968,7 +15968,7 @@
     "id": "Power_Snatch_from_Blocks",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Power Stairs",
@@ -16002,7 +16002,7 @@
     "id": "Power_Stairs",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Preacher Curl",
@@ -16087,7 +16087,7 @@
     "id": "Press_Sit-Up",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Prone Manual Hamstring",
@@ -16200,7 +16200,7 @@
     "id": "Pullups",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Push-Up Wide",
@@ -16230,7 +16230,7 @@
     "id": "Push-Up_Wide",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Push-Ups - Close Triceps Position",
@@ -16259,7 +16259,7 @@
     "id": "Push-Ups_-_Close_Triceps_Position",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 38
+    "cost": 40
   },
   {
     "name": "Push-Ups With Feet Elevated",
@@ -16289,7 +16289,7 @@
     "id": "Push-Ups_With_Feet_Elevated",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Push-Ups With Feet On An Exercise Ball",
@@ -16343,7 +16343,7 @@
     "id": "Push_Press",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Push Press - Behind the Neck",
@@ -16403,7 +16403,7 @@
     "id": "Push_Up_to_Side_Plank",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Pushups",
@@ -16432,7 +16432,7 @@
     "id": "Pushups",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Pushups (Close and Wide Hand Positions)",
@@ -16461,7 +16461,7 @@
     "id": "Pushups_Close_and_Wide_Hand_Positions",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Pyramid",
@@ -16677,7 +16677,7 @@
     "id": "Rear_Leg_Raises",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Recumbent Bike",
@@ -16802,7 +16802,7 @@
     "id": "Reverse_Band_Box_Squat",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Reverse Band Deadlift",
@@ -16836,7 +16836,7 @@
     "id": "Reverse_Band_Deadlift",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 59
   },
   {
     "name": "Reverse Band Power Squat",
@@ -16868,7 +16868,7 @@
     "id": "Reverse_Band_Power_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "Reverse Band Sumo Deadlift",
@@ -16904,7 +16904,7 @@
     "id": "Reverse_Band_Sumo_Deadlift",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Reverse Barbell Curl",
@@ -17016,7 +17016,7 @@
     "id": "Reverse_Crunch",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Reverse Flyes",
@@ -17304,7 +17304,7 @@
     "id": "Rickshaw_Carry",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Rickshaw Deadlift",
@@ -17392,7 +17392,7 @@
     "id": "Rocket_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Rocking Standing Calf Raise",
@@ -17771,7 +17771,7 @@
     "id": "Russian_Twist",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 36
+    "cost": 38
   },
   {
     "name": "Sandbag Load",
@@ -17808,7 +17808,7 @@
     "id": "Sandbag_Load",
     "duration_seconds": 558,
     "intensity": 3,
-    "cost": 50
+    "cost": 52
   },
   {
     "name": "Scapular Pull-Up",
@@ -17863,7 +17863,7 @@
     "id": "Scissor_Kick",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Scissors Jump",
@@ -17892,7 +17892,7 @@
     "id": "Scissors_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Seated Band Hamstring Curl",
@@ -18088,7 +18088,7 @@
     "id": "Seated_Biceps",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 46
+    "cost": 48
   },
   {
     "name": "Seated Cable Rows",
@@ -18400,7 +18400,7 @@
     "id": "Seated_Flat_Bench_Leg_Pull-In",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Seated Floor Hamstring Stretch",
@@ -18453,7 +18453,7 @@
     "id": "Seated_Front_Deltoid",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 44
+    "cost": 46
   },
   {
     "name": "Seated Glute",
@@ -18480,7 +18480,7 @@
     "id": "Seated_Glute",
     "duration_seconds": 486,
     "intensity": 5,
-    "cost": 44
+    "cost": 46
   },
   {
     "name": "Seated Good Mornings",
@@ -18642,7 +18642,7 @@
     "id": "Seated_Leg_Tucks",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
@@ -19100,7 +19100,7 @@
     "id": "Side_Bridge",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Side Hop-Sprint",
@@ -19151,7 +19151,7 @@
     "id": "Side_Jackknife",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Side Lateral Raise",
@@ -19232,7 +19232,7 @@
     "id": "Side_Leg_Raises",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Side Lying Groin Stretch",
@@ -19488,7 +19488,7 @@
     "id": "Single-Arm_Push-Up",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 38
+    "cost": 40
   },
   {
     "name": "Single-Cone Sprint Drill",
@@ -19720,7 +19720,7 @@
     "id": "Single_Leg_Butt_Kick",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Single Leg Glute Bridge",
@@ -19748,7 +19748,7 @@
     "id": "Single_Leg_Glute_Bridge",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Single Leg Push-off",
@@ -19803,7 +19803,7 @@
     "id": "Sit-Up",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Sit Squats",
@@ -20671,7 +20671,7 @@
     "id": "Snatch",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Snatch Balance",
@@ -20735,7 +20735,7 @@
     "id": "Snatch_Deadlift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 51
   },
   {
     "name": "Snatch Pull",
@@ -20830,7 +20830,7 @@
     "id": "Snatch_from_Blocks",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Speed Band Overhead Triceps",
@@ -20920,7 +20920,7 @@
     "id": "Speed_Squats",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Spell Caster",
@@ -20978,7 +20978,7 @@
     "id": "Spider_Crawl",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Spider Curl",
@@ -21074,7 +21074,7 @@
     "id": "Split_Clean",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Split Jerk",
@@ -21136,7 +21136,7 @@
     "id": "Split_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Split Snatch",
@@ -21174,7 +21174,7 @@
     "id": "Split_Snatch",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 60
   },
   {
     "name": "Split Squat with Dumbbells",
@@ -21262,7 +21262,7 @@
     "id": "Squat_Jerk",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "Squat with Bands",
@@ -22092,7 +22092,7 @@
     "id": "Standing_Hip_Circles",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 24
+    "cost": 26
   },
   {
     "name": "Standing Hip Flexors",
@@ -22228,7 +22228,7 @@
     "id": "Standing_Long_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Standing Low-Pulley Deltoid Raise",
@@ -22678,7 +22678,7 @@
     "id": "Standing_Towel_Triceps_Extension",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Standing Two-Arm Overhead Throw",
@@ -22736,7 +22736,7 @@
     "id": "Star_Jump",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 30
+    "cost": 32
   },
   {
     "name": "Step-up with Knee Raise",
@@ -22764,7 +22764,7 @@
     "id": "Step-up_with_Knee_Raise",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Step Mill",
@@ -22910,7 +22910,7 @@
     "id": "Stomach_Vacuum",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Straight-Arm Dumbbell Pullover",
@@ -23090,7 +23090,7 @@
     "id": "Sumo_Deadlift",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Sumo Deadlift with Bands",
@@ -23125,7 +23125,7 @@
     "id": "Sumo_Deadlift_with_Bands",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Sumo Deadlift with Chains",
@@ -23161,7 +23161,7 @@
     "id": "Sumo_Deadlift_with_Chains",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 55
   },
   {
     "name": "Superman",
@@ -23190,7 +23190,7 @@
     "id": "Superman",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 26
+    "cost": 28
   },
   {
     "name": "Supine Chest Throw",
@@ -23633,7 +23633,7 @@
     "id": "Tire_Flip",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 57
   },
   {
     "name": "Toe Touchers",
@@ -23661,7 +23661,7 @@
     "id": "Toe_Touchers",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Torso Rotation",
@@ -23953,7 +23953,7 @@
     "id": "Tuck_Crunch",
     "duration_seconds": 414,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Two-Arm Dumbbell Preacher Curl",
@@ -24348,7 +24348,7 @@
     "id": "V-Bar_Pullup",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 28
+    "cost": 30
   },
   {
     "name": "Vertical Swing",
@@ -24612,7 +24612,7 @@
     "id": "Weighted_Sissy_Squat",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Weighted Sit-Ups - With Bands",
@@ -24853,7 +24853,7 @@
     "id": "Wide-Grip_Rear_Pull-Up",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 40
+    "cost": 42
   },
   {
     "name": "Wide-Grip Standing Barbell Curl",
@@ -24967,7 +24967,7 @@
     "id": "Wind_Sprints",
     "duration_seconds": 558,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Windmills",
@@ -25050,7 +25050,7 @@
     "id": "Wrist_Circles",
     "duration_seconds": 486,
     "intensity": 2,
-    "cost": 22
+    "cost": 24
   },
   {
     "name": "Wrist Roller",
@@ -25137,7 +25137,7 @@
     "id": "Yoke_Walk",
     "duration_seconds": 558,
     "intensity": 4,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Zercher Squats",
@@ -25169,7 +25169,7 @@
     "id": "Zercher_Squats",
     "duration_seconds": 558,
     "intensity": 5,
-    "cost": 50
+    "cost": 53
   },
   {
     "name": "Zottman Curl",
