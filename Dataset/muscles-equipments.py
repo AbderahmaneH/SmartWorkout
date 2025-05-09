@@ -20,3 +20,9 @@ equipment = (
     "medicine ball",
     "other"
 )
+
+levels = {
+    "beginner",
+    "intermediate",
+    "expert"
+}
