@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartWorkout Planner</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="main.css">
+
+</head>
+
+
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <div class="navbar-logo">
+        <h1><span class="highlight">Smart</span>Workout</h1>
+      </div>
+      <button class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="navbar-links">
+        <ul>
+          <li class="active"><button data-page="home">Home</button></li>
+          <li><button data-page="planner">Planner</button></li>
+          <li><button data-page="search">Search Exercises</button></li>
+          <li><button onclick="location.href='dashboard.html' " class="btn">Dashboard</button></li>
+        </ul>
+        <button class="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Home Page -->
+      <section id="home" class="page active">
+        <div class="hero-section">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              AI-Based <span class="highlight">Personalized</span> Workout Planner
+            </h1>
+            <p class="hero-subtitle">
+              Get a customized fitness plan tailored to your goals, equipment, and schedule
+            </p>
+            
+            <div class="dumbbell-animation-container">
+              <svg width="150" height="100" viewBox="0 0 150 100">
+                <g class="dumbbell">
+                  <rect x="20" y="45" width="110" height="10" rx="5" fill="#333" />
+                  <circle cx="20" cy="50" r="18" fill="#333" />
+                  <circle cx="130" cy="50" r="18" fill="#333" />
+                  
+                  <!-- Water fill animation -->
+                  <rect class="water-fill animated" x="20" y="45" width="110" height="10" rx="5" fill="#43b0f1" />
+                  <circle class="water-fill left-circle animated" cx="20" cy="50" r="18" fill="#43b0f1" />
+                  <circle class="water-fill right-circle animated" cx="130" cy="50" r="18" fill="#43b0f1" />
+                </g>
+              </svg>
+            </div>
+            
+            <button class="cta-button" data-page="planner">
+              Start Planning
+            </button>
+          </div>
+          
+          <div class="hero-features">
+            <div class="feature-card">
+              <h3>Personalized Plans</h3>
+              <p>Tailored to your goals, equipment, and fitness level</p>
+            </div>
+            <div class="feature-card">
+              <h3>Track Progress</h3>
+              <p>View weekly plans and daily workouts</p>
+            </div>
+            <div class="feature-card">
+              <h3>Exercise Library</h3>
+              <p>Browse and search hundreds of exercises</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planner Page -->
+      <section id="planner" class="page">
+        <div class="workout-form-container">
+          <h2>Create Your Personalized Workout Plan</h2>
+          
+          <!-- Fitness Level -->
+          <div class="form-group">
+            <h3>Fitness Level</h3>
+            <div class="radio-group">
+              <label class="radio-option selected">
+                <input type="radio" name="fitnessLevel" value="beginner" checked>
+                <span class="radio-label">Beginner</span>
+              </label>
+              
+              <label class="radio-option">
+                <input type="radio" name="fitnessLevel" value="intermediate">
+                <span class="radio-label">Intermediate</span>
+              </label>
+              
+              <label class="radio-option">
+                <input type="radio" name="fitnessLevel" value="expert">
+                <span class="radio-label">Expert</span>
+              </label>
+            </div>
+          </div>
+          
+          <!-- Equipment Selection -->
+<div class="form-group">
+  <h3>Available Equipment</h3>
+  <div class="checkbox-grid">
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="body only">
+      <span class="checkbox-label">Body Only</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="machine">
+      <span class="checkbox-label">Machine</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="barbell">
+      <span class="checkbox-label">Barbell</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="medicine ball">
+      <span class="checkbox-label">Medicine Ball</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="exercise ball">
+      <span class="checkbox-label">Exercise Ball</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="foam roll">
+      <span class="checkbox-label">Foam Roll</span>
+    </label>
+    
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="kettlebells">
+      <span class="checkbox-label">Kettlebells</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="bands">
+      <span class="checkbox-label">Bands</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="cable">
+      <span class="checkbox-label">Cable</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="dumbbell">
+      <span class="checkbox-label">Dumbbell</span>
+    </label>
+    <label class="checkbox-option">
+      <input type="checkbox" name="equipment" value="e-z curl bar">
+      <span class="checkbox-label">E-Z Curl Bar</span>
+    </label>
+  </div>
+</div>
+
+          
+          <!-- Target Muscles -->
+<div class="form-group">
+    <h3>Target Muscles</h3>
+    <div class="checkbox-grid">
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="chest">
+        <span class="checkbox-label">Chest</span>
+      </label>
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="back">
+        <span class="checkbox-label">Back</span>
+      </label>
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="shoulders">
+        <span class="checkbox-label">Shoulders</span>
+      </label>
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="core">
+        <span class="checkbox-label">Core</span>
+      </label>
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="quads">
+        <span class="checkbox-label">Legs</span>
+      </label>
+      <label class="checkbox-option">
+        <input type="checkbox" name="targetMuscles" value="calves">
+        <span class="checkbox-label">Arms</span>
+      </label>
+    </div>
+  </div>
+  
+          
+          <!-- Workout Duration -->
+          <div class="form-group">
+            <h3>Workout Duration: <span id="duration-value">45</span> minutes</h3>
+            <input type="range" name="workoutDuration" min="30" max="90" step="5" value="45" class="slider" id="duration-slider">
+            <div class="slider-labels">
+              <span>30 min</span>
+              <span>60 min</span>
+              <span>90 min</span>
+            </div>
+          </div>
+          
+          <!-- Budget Level -->
+          <div class="form-group">
+            <h3>Budget Level</h3>
+            <select name="budgetLevel" class="select">
+              <option value="low">Low (Minimal Equipment)</option>
+              <option value="medium">Medium (Basic Home Gym)</option>
+              <option value="high">High (Full Gym Access)</option>
+            </select>
+          </div>
+        
+          <button id="generate-plan-btn" class="generate-btn">
+            Generate Plan
+          </button>
+        </div>
+      </section>
+
+      <!-- Calendar View Page -->
+      <section id="calendar" class="page">
+        <div class="calendar-container">
+          <h2>Your Weekly Workout Plan</h2>
+          <div class="week-grid" id="week-grid">
+            <!-- Day cards will be dynamically inserted here -->
+          </div>
+          
+          <div id="day-exercises" class="exercise-cards" style="display: none;">
+            <!-- Exercise cards for selected day will be shown here -->
+          </div>
+          
+          <div class="summary-actions" style="margin-top: 30px;">
+            <button class="summary-btn download-btn" id="download-plan-btn">
+              Download Plan as PDF
+            </button>
+            <button class="summary-btn retry-btn" data-page="planner">
+              Create New Plan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercise Search Page -->
+      <section id="search" class="page">
+        <h2>Exercise Library</h2>
+        
+        <div class="search-controls" style="margin-bottom: 30px;">
+          <input type="text" id="exercise-search" placeholder="Search for exercises..." 
+                 style="width: 100%; padding: 10px; border-radius: 50px; border: 2px solid #ddd; margin-bottom: 15px;">
+          
+          <div class="filter-controls" style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <select id="muscle-filter" class="select" style="flex: 1;">
+              <option value="">All Muscles</option>
+              <option value="chest">Chest</option>
+              <option value="back">Back</option>
+              <option value="shoulders">Shoulders</option>
+              <option value="biceps">Biceps</option>
+              <option value="triceps">Triceps</option>
+              <option value="core">Core</option>
+              <option value="glutes">Glutes</option>
+              <option value="quads">Quadriceps</option>
+              <option value="hamstrings">Hamstrings</option>
+              <option value="calves">Calves</option>
+            </select>
+            
+            <select id="equipment-filter" class="select" style="flex: 1;">
+              <option value="">All Equipment</option>
+              <option value="machine">Machine</option>
+  <option value="barbell">Barbell</option>
+  <option value="medicine ball">Medicine Ball</option>
+  <option value="exercise ball">Exercise Ball</option>
+  <option value="foam roll">Foam Roll</option>
+  <option value="body only">Body Only</option>
+  <option value="kettlebells">Kettlebells</option>
+  <option value="bands">Bands</option>
+  <option value="cable">Cable</option>
+  <option value="dumbbell">Dumbbell</option>
+  <option value="e-z curl bar">E-Z Curl Bar</option>
+            </select>
+
+      <!-- Dashboard page --> 
+      <section id="dashboard" class="page">
+
+      </section>     
+
+              <script src="main.js"></script>
