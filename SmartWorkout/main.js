@@ -160,14 +160,14 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     const workoutDuration = document.querySelector('input[name="workoutDuration"]').value;
-    const budgetLevel = document.querySelector('select[name="budgetLevel"]').value;
+    const trainingDays = document.querySelector('select[name="trainingDays"]').value;
     
     return {
       fitnessLevel,
       equipment,
       targetMuscles,
       workoutDuration,
-      budgetLevel
+      trainingDays
     };
   }
   
@@ -256,7 +256,58 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   // Display Day Exercises
-  function displayDayExercises(workout) {
+
+  // Display Day Exercises with exercise-specific images
+function displayDayExercises(workout) {
+  const dayExercises = document.getElementById('day-exercises');
+  if (!dayExercises) return;
+  
+  dayExercises.style.display = 'grid';
+  dayExercises.innerHTML = '';
+  
+  if (!workout || workout.exercises.length === 0) {
+    dayExercises.innerHTML = `
+      <div class="error-message">
+        <h3>Rest Day</h3>
+        <p>No exercises scheduled for today. Take a break and recover!</p>
+      </div>
+    `;
+    return;
+  }
+  
+  workout.exercises.forEach(exercise => {
+    const exerciseCard = document.createElement('div');
+    exerciseCard.className = 'exercise-card';
+    
+    // Get the exercise-specific image path
+    const formattedName = exercise.name.toLowerCase().replace(/\s+/g, '_');
+    const imagePath = `images/${formattedName}/0.jpg`;
+    
+    exerciseCard.innerHTML = `
+      <div class="exercise-image-container">
+        <img src="${imagePath}" alt="${exercise.name}" class="exercise-image visible" onerror="this.src='/api/placeholder/300/200'">
+      </div>
+      <div class="exercise-details">
+        <h3 class="exercise-name">${exercise.name}</h3>
+        <div class="exercise-info">
+          <span class="exercise-tag">${exercise.muscle}</span>
+          <span class="exercise-tag">${exercise.equipment}</span>
+        </div>
+        <p>${exercise.sets} sets × ${exercise.reps} reps</p>
+        <div class="exercise-actions">
+          <button class="action-btn view-btn">View Details</button>
+        </div>
+      </div>
+    `;
+    
+    exerciseCard.querySelector('.view-btn').addEventListener('click', function() {
+      alert(`Exercise details for ${exercise.name} would be shown here.`);
+    });
+    
+    dayExercises.appendChild(exerciseCard);
+  });
+}
+  /*function displayDayExercises(workout) {
     const dayExercises = document.getElementById('day-exercises');
     if (!dayExercises) return;
     
@@ -301,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function() {
       dayExercises.appendChild(exerciseCard);
     });
   }
-  
+  */
   // Exercise Library
   function loadExerciseLibrary() {
     const exerciseList = document.createElement('div');
@@ -332,7 +383,68 @@ document.addEventListener('DOMContentLoaded', function() {
     
     renderExercises(filteredExercises);
   }
+
+// Function to get image path for an exercise
+function getExerciseImagePath(exerciseName) {
+  // Convert exercise name to lowercase and replace spaces with underscores
+  const formattedName = exerciseName.toLowerCase().replace(/\s+/g, '_');
+  return `images/${formattedName}/0.jpg`;
+}
+
+// Update the renderExercises function to use the image path
+function renderExercises(exercises) {
+  const exerciseLibrary = document.getElementById('exercise-library');
+  if (!exerciseLibrary) return;
   
+  exerciseLibrary.innerHTML = '';
+  
+  if (exercises.length === 0) {
+    exerciseLibrary.innerHTML = `
+      <div class="error-message" style="grid-column: 1 / -1;">
+        <h3>No Exercises Found</h3>
+        <p>Try adjusting your search criteria.</p>
+      </div>
+    `;
+    return;
+  }
+  
+  exercises.forEach(exercise => {
+    const exerciseCard = document.createElement('div');
+    exerciseCard.className = 'exercise-card';
+    
+    // Get the exercise-specific image path
+    const imagePath = getExerciseImagePath(exercise.name);
+    
+    exerciseCard.innerHTML = `
+      <div class="exercise-image-container">
+        <img src="${imagePath}" alt="${exercise.name}" class="exercise-image visible" onerror="this.src='/api/placeholder/300/200'">
+      </div>
+      <div class="exercise-details">
+        <h3 class="exercise-name">${exercise.name}</h3>
+        <div class="exercise-info">
+          <span class="exercise-tag">${exercise.muscle}</span>
+          <span class="exercise-tag">${exercise.equipment}</span>
+        </div>
+        <div class="exercise-actions">
+          <button class="action-btn view-btn">View Details</button>
+          <button class="action-btn add-btn">Add to Plan</button>
+        </div>
+      </div>
+    `;
+    
+    exerciseCard.querySelector('.view-btn').addEventListener('click', function() {
+      alert(`Exercise details for ${exercise.name} would be shown here.`);
+    });
+    
+    exerciseCard.querySelector('.add-btn').addEventListener('click', function() {
+      alert(`${exercise.name} would be added to your plan.`);
+    });
+    
+    exerciseLibrary.appendChild(exerciseCard);
+  });
+}
+
+  /*
   function renderExercises(exercises) {
     const exerciseLibrary = document.getElementById('exercise-library');
     if (!exerciseLibrary) return;
@@ -381,7 +493,7 @@ document.addEventListener('DOMContentLoaded', function() {
       exerciseLibrary.appendChild(exerciseCard);
     });
   }
-  
+  */
   // Sample Data Generators
   function generateSampleWorkoutPlan(formData) {
     // In a real app, this would be generated based on user input
@@ -601,7 +713,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     return plan;
   }
-
+d
   function getSampleExercises() {
     // In a real app, this would come from a database
     return [
