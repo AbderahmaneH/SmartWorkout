@@ -281,7 +281,7 @@ function displayDayExercises(workout) {
     
     // Get the exercise-specific image path
     const formattedName = exercise.name.toLowerCase().replace(/\s+/g, '_');
-    const imagePath = `images/${formattedName}/0.jpg`;
+    const imagePath = `Dataset/images/${formattedName}/0.jpg`;
     
     exerciseCard.innerHTML = `
       <div class="exercise-image-container">
@@ -388,7 +388,7 @@ function displayDayExercises(workout) {
 function getExerciseImagePath(exerciseName) {
   // Convert exercise name to lowercase and replace spaces with underscores
   const formattedName = exerciseName.toLowerCase().replace(/\s+/g, '_');
-  return `images/${formattedName}/0.jpg`;
+  return `Dataset/images/${formattedName}/0.jpg`;
 }
 
 // Update the renderExercises function to use the image path
