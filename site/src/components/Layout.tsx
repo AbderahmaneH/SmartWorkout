@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { href, useRoute } from '../lib/client'
 import './layout.css'
 
-export const REPO = 'https://github.com/AbderahmaneH/AI-Project3'
+export const REPO = 'https://github.com/AbderahmaneH/SmartWorkout'
 
 export function Nav() {
   const { path } = useRoute()

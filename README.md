@@ -1,6 +1,6 @@
 # Setlist: your training week, solved
 
-**Live site: [abderahmaneh.github.io/AI-Project3](https://abderahmaneh.github.io/AI-Project3/)**
+**Live site: [abderahmaneh.github.io/SmartWorkout](https://abderahmaneh.github.io/SmartWorkout/)**
 
 Setlist turns *which days you can train, for how long, with what equipment, for what goal* into a
 four-week training program. It is built on classical AI rather than a language model:
