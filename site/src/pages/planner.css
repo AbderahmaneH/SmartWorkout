@@ -1,0 +1,104 @@
+.planner-head { padding-bottom: 1.5rem; }
+.planner-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.75rem); align-items: start; }
+@media (max-width: 980px) { .planner-grid { grid-template-columns: 1fr; } }
+
+/* ---------- form ---------- */
+.pform {
+  position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow: auto;
+  background: var(--paper); border-radius: 16px; padding: 1.25rem; display: grid; gap: 1.2rem;
+  scrollbar-width: thin;
+}
+@media (max-width: 980px) { .pform { position: static; max-height: none; } }
+.pform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pform legend { padding: 0; }
+.seg-full { display: flex; width: 100%; }
+.seg-full button { flex: 1; padding-inline: 0.4em; font-size: 0.92rem; }
+.seg-wrap { flex-wrap: wrap; border-radius: 14px; }
+.seg-wrap button { flex: 1 1 45%; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.days button {
+  aspect-ratio: 1; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--paper); cursor: pointer;
+  font-family: var(--display); font-weight: 800; font-size: 1.05rem; color: var(--ink-2);
+}
+.days button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.minutes { display: grid; grid-template-columns: auto auto 1fr; gap: 0.35rem 0.5rem; align-items: baseline; }
+.minutes .num { font-size: var(--s4); line-height: 0.9; }
+.minutes input { align-self: center; margin-left: 0.6rem; }
+.gear-chips { margin-top: 0.7rem; }
+.focus summary { cursor: pointer; margin: 0; }
+.focus-rows { display: grid; gap: 0.35rem; margin-top: 0.6rem; }
+.focus-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+.seg-mini { padding: 2px; gap: 1px; }
+.seg-mini button { padding: 0.22em 0.5em; font-size: 0.78rem; }
+.kg { display: flex; align-items: center; gap: 0.5rem; }
+.kg input { width: 6rem; }
+
+/* ---------- program ---------- */
+.program { transition: opacity 0.2s ease; }
+.program.is-solving { opacity: 0.55; }
+.program-top { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; align-items: flex-end; }
+.program-title { font-size: var(--s5); }
+.program-sub { margin: 0.5rem 0 0; }
+.program-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.solve-status { margin: 0.6rem 0 1.25rem; min-height: 1.4em; }
+.program-week { background: var(--paper); border-radius: 16px; padding: 1.25rem 1.25rem 1rem; }
+.notes { margin: 1.25rem 0 0; padding: 0.9rem 1.2rem 0.9rem 2.2rem; background: color-mix(in srgb, var(--legs) 16%, var(--paper)); border-radius: 12px; display: grid; gap: 0.45rem; }
+.error { background: color-mix(in srgb, var(--push) 12%, var(--paper)); padding: 1rem; border-radius: 12px; }
+
+/* ---------- session sheet ---------- */
+.sessions { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+.sheet { background: var(--paper); border-radius: 16px; padding: clamp(1rem, 2.5vw, 1.6rem); scroll-margin-top: 80px; }
+.sheet-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 0.9rem; border-bottom: 2px solid var(--ink); }
+.sheet-head h3 { font-size: var(--s4); }
+.sheet-regions { margin: 0.35rem 0 0; color: var(--ink-2); font-weight: 550; }
+.sheet-regions .sw { margin-right: 3px; }
+.sheet-regions .sw:last-of-type { margin-right: 0.5em; }
+.sheet-meta { display: flex; gap: 1.5rem; margin: 0; }
+.sheet-meta div { display: flex; flex-direction: column; }
+.sheet-meta dt { font-size: var(--s-1); color: var(--ink-3); }
+.sheet-meta dd { margin: 0; font-size: var(--s3); line-height: 1; }
+.sheet-meta small { font-size: 0.5em; color: var(--ink-3); font-family: var(--text); font-weight: 500; }
+.sheet-line { margin: 0.9rem 0; color: var(--ink-2); max-width: none; }
+.sheet-foot { margin: 0.6rem 0 0; max-width: none; }
+
+.lifts { list-style: none; margin: 0; padding: 0; }
+.lift { border-bottom: 1px solid var(--rule); }
+.lift-row {
+  width: 100%; display: grid; grid-template-columns: 1.6rem 64px minmax(0, 1fr) auto; gap: 0.9rem; align-items: center;
+  padding: 0.6rem 0.25rem; background: none; border: 0; text-align: left; cursor: pointer; border-radius: 8px;
+}
+button.lift-row:hover { background: rgba(19, 28, 51, 0.035); }
+.lift-n { font-size: 1.4rem; color: var(--ink-3); text-align: center; }
+.lift-name { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.lift-name b { font-weight: 650; }
+.lift-name .small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lift-dose { display: flex; flex-direction: column; align-items: flex-end; text-align: right; white-space: nowrap; }
+.lift-dose .num { font-size: 1.5rem; line-height: 1; }
+.finisher .lift-n { color: var(--core); }
+.lift-more { overflow: hidden; }
+.lift-more-in { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; padding: 0.5rem 0.25rem 1.25rem 2.5rem; }
+.lift-note { font-weight: 600; margin-bottom: 0.6rem; }
+.lift-more .steps { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--ink-2); }
+.swap { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  .lift-row { grid-template-columns: 1.2rem 56px minmax(0, 1fr); }
+  .lift-dose { grid-column: 3; align-items: flex-start; flex-direction: row; gap: 0.6rem; align-items: baseline; }
+  .lift-more-in { grid-template-columns: 1fr; padding-left: 0.25rem; }
+  .sheet-meta { gap: 1rem; }
+}
+
+.program-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+.program-bottom > * { background: var(--paper); border-radius: 16px; padding: 1.25rem; }
+@media (max-width: 1100px) { .program-bottom { grid-template-columns: 1fr; } }
+.fineprint { margin-top: 1.25rem; }
+
+@media print {
+  .planner-grid { grid-template-columns: 1fr; }
+  .page-head, .solve-status { display: none; }
+  .sheet { break-inside: avoid; border: 1px solid #ccc; }
+  .program.is-solving { opacity: 1; }
+}
+
+.jump { display: none; margin-top: 1rem; }
+.results { scroll-margin-top: 76px; }
+@media (max-width: 980px) { .jump { display: inline-flex; } }

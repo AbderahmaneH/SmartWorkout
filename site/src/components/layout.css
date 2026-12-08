@@ -1,0 +1,44 @@
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--chalk) 88%, transparent); backdrop-filter: blur(10px); }
+.nav-in { display: flex; align-items: center; gap: 1.5rem; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; font-family: var(--display); font-weight: 900; font-size: 1.7rem; letter-spacing: 0.01em; }
+.brand-mark { display: inline-flex; gap: 2px; align-items: center; height: 22px; }
+.brand-mark i { display: block; width: 5px; border-radius: 1.5px; }
+.brand-mark i:nth-child(1) { height: 22px; background: var(--push); }
+.brand-mark i:nth-child(2) { height: 22px; background: var(--pull); }
+.brand-mark i:nth-child(3) { height: 18px; background: var(--legs); }
+.brand-mark i:nth-child(4) { height: 14px; background: var(--core); }
+.nav-links { display: flex; gap: 0.25rem; margin-left: auto; align-items: center; }
+.nav-links a { text-decoration: none; padding: 0.4em 0.8em; border-radius: 999px; font-weight: 550; color: var(--ink-2); }
+.nav-links a:hover { color: var(--ink); background: rgba(19, 28, 51, 0.06); }
+.nav-links a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.nav-gh { display: inline-flex; align-items: center; gap: 0.4em; }
+@media (max-width: 640px) {
+  .nav-in { gap: 0.5rem; }
+  .brand { font-size: 1.4rem; }
+  .nav-links a { padding: 0.35em 0.55em; font-size: 0.92rem; }
+  .nav-gh span { display: none; }
+}
+
+/* ---------- footer ---------- */
+.footer { margin-top: 6rem; background: var(--ink); color: #c9cfdb; padding: 3.5rem 0 2.5rem; }
+.footer a { color: #fff; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+.footer h3 { color: #fff; font-size: var(--s2); margin-bottom: 0.6rem; }
+.footer p { font-size: var(--s-1); }
+.footer ul { list-style: none; margin: 0; padding: 0; font-size: var(--s-1); display: grid; gap: 0.4rem; }
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+/* ---------- flipbook ---------- */
+.flip { position: relative; display: block; overflow: hidden; background: #fff; border-radius: 8px; flex: none; }
+.flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.08s linear; }
+.flip-sm { width: 64px; height: 52px; border-radius: 6px; }
+.flip-md { width: 100%; aspect-ratio: 4 / 3; }
+.flip-lg { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; }
+.flip-empty { display: grid; place-items: center; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 800; font-size: 1.6em; }
+.flip-sm.flip-empty { font-size: 1.05em; }
+
+/* ---------- page heads ---------- */
+.page-head { padding: clamp(2rem, 6vw, 4rem) 0 clamp(1.25rem, 3vw, 2rem); }
+.page-head h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
+.page-head p { font-size: var(--s1); color: var(--ink-2); margin-top: 1rem; max-width: 52ch; line-height: 1.4; }

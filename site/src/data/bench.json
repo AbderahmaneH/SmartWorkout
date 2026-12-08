@@ -1,0 +1,101 @@
+{
+  "instances": 120,
+  "generated": "2026-12-08",
+  "summary": [
+    {
+      "id": "dfs",
+      "name": "Depth-first search",
+      "family": "Uninformed",
+      "score": 79.7,
+      "ofBest": 88.5,
+      "hitBest": 28.3,
+      "ms": 13.4,
+      "evals": 17877,
+      "feasible": 100
+    },
+    {
+      "id": "dls",
+      "name": "Depth-limited search",
+      "family": "Uninformed",
+      "score": 80.3,
+      "ofBest": 89.1,
+      "hitBest": 26.7,
+      "ms": 11.3,
+      "evals": 17615,
+      "feasible": 100
+    },
+    {
+      "id": "greedy",
+      "name": "Greedy",
+      "family": "Informed",
+      "score": 81.6,
+      "ofBest": 90.5,
+      "hitBest": 0.8,
+      "ms": 0.2,
+      "evals": 356,
+      "feasible": 100
+    },
+    {
+      "id": "astar",
+      "name": "A*",
+      "family": "Informed",
+      "score": 88.6,
+      "ofBest": 98.4,
+      "hitBest": 65,
+      "ms": 51.6,
+      "evals": 37207,
+      "feasible": 100,
+      "proven": 21.7
+    },
+    {
+      "id": "hill",
+      "name": "Hill climbing",
+      "family": "Local search",
+      "score": 90,
+      "ofBest": 99.9,
+      "hitBest": 91.7,
+      "ms": 17.8,
+      "evals": 30070,
+      "feasible": 100
+    },
+    {
+      "id": "anneal",
+      "name": "Simulated annealing",
+      "family": "Local search",
+      "score": 89.5,
+      "ofBest": 99.4,
+      "hitBest": 61.7,
+      "ms": 15,
+      "evals": 21569,
+      "feasible": 100
+    },
+    {
+      "id": "genetic",
+      "name": "Genetic algorithm",
+      "family": "Population",
+      "score": 89.7,
+      "ofBest": 99.6,
+      "hitBest": 72.5,
+      "ms": 45.5,
+      "evals": 30023,
+      "feasible": 100
+    },
+    {
+      "id": "v1",
+      "name": "v1 planner (2024)",
+      "family": "Original",
+      "score": -3.3,
+      "ofBest": 14.2,
+      "hitBest": 0,
+      "ms": 23.9,
+      "evals": 0,
+      "feasible": 5.8
+    }
+  ],
+  "v1Timing": {
+    "claimedMin": 64.8,
+    "realisticMin": 55.1,
+    "requestedMin": 60.5,
+    "overBudget": 24.2
+  }
+}

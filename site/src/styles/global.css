@@ -1,0 +1,128 @@
+/*
+  Setlist design tokens
+  Base: gym-chalk grey and program-sheet ink. Colour comes from competition bumper plates
+  (IWF: red 25 kg, blue 20 kg, yellow 15 kg, green 10 kg) and always means a muscle group:
+  push = red, pull = blue, legs = yellow, core = green.
+*/
+:root {
+  --chalk: #e9ece8;
+  --paper: #fbfcfa;
+  --ink: #131c33;
+  --ink-2: #3c465c;
+  --ink-3: #6a7386;
+  --rule: #cdd2cc;
+  --steel: #a3a9b2;
+  --steel-dark: #6f7680;
+
+  --push: #d8282f;
+  --pull: #1e4fd8;
+  --legs: #e0a800;
+  --core: #12945a;
+
+  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --text: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+
+  /* modular scale, ratio 1.25 from 17px */
+  --s-1: 0.85rem;
+  --s0: 1.0625rem;
+  --s1: 1.33rem;
+  --s2: 1.66rem;
+  --s3: 2.07rem;
+  --s4: 2.6rem;
+  --s5: 3.24rem;
+  --s6: clamp(3.4rem, 8.6vw, 7.6rem);
+
+  --gutter: clamp(1.1rem, 3.5vw, 2.75rem);
+  --maxw: 1280px;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--s0);
+  line-height: 1.55;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+::selection { background: var(--legs); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--pull);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 { font-size: var(--s5); }
+h3 { font-size: var(--s2); line-height: 1; }
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.muted { color: var(--ink-3); }
+.small { font-size: var(--s-1); }
+.num { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  padding: 0.7em 1.25em; border-radius: 999px; font-weight: 600; cursor: pointer;
+  text-decoration: none; transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.small { padding: 0.45em 0.9em; font-size: var(--s-1); }
+
+/* ---------- segmented + chips ---------- */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--chalk); border-radius: 999px; }
+.seg button {
+  border: 0; background: transparent; padding: 0.45em 0.95em; border-radius: 999px; cursor: pointer;
+  font-weight: 550; color: var(--ink-2);
+}
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1.5px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 0.32em 0.8em;
+  cursor: pointer; font-size: var(--s-1); font-weight: 550; color: var(--ink-2);
+}
+.chip[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+.label { font-weight: 650; font-size: var(--s-1); color: var(--ink-2); display: block; margin-bottom: 0.5rem; }
+
+input[type='range'] { width: 100%; accent-color: var(--ink); }
+input[type='number'], input[type='search'] {
+  border: 1.5px solid var(--rule); border-radius: 8px; padding: 0.5em 0.7em; background: var(--paper); width: 100%;
+}
+
+/* ---------- plate swatches ---------- */
+.sw { display: inline-block; width: 0.62em; height: 1.05em; border-radius: 2px; vertical-align: -0.12em; margin-right: 0.35em; }
+.sw.push { background: var(--push); } .sw.pull { background: var(--pull); }
+.sw.legs { background: var(--legs); } .sw.core { background: var(--core); }
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+}
+
+.skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
