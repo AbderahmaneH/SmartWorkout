@@ -1,33 +1,109 @@
-# Setlist: your training week, solved
+<div align="center">
 
-**Live site: [abderahmaneh.github.io/SmartWorkout](https://abderahmaneh.github.io/SmartWorkout/)**
+<img src="site/public/favicon.svg" width="56" alt="" />
 
-Setlist turns *which days you can train, for how long, with what equipment, for what goal* into a
-four-week training program. It is built on classical AI rather than a language model:
+# Setlist
 
-- a **constraint satisfaction problem** lays out the week (which muscles on which day, with 48 hours of
-  recovery and sessions that fit your time), and
-- **search algorithms** build every session (which exercises, how many sets, in what order).
+### Your training week, solved.
 
-Everything runs in the browser. There is no server, no account and no tracking.
+A workout planner built on classical AI. A constraint solver lays out your week, search algorithms build
+every session, and all of it runs in your browser.
 
-![The Setlist homepage: a constraint solver loading a four-day week onto barbells](docs/home.png)
+**[Open the live site](https://abderahmaneh.github.io/SmartWorkout/)** ·
+[Planner](https://abderahmaneh.github.io/SmartWorkout/#/plan) ·
+[Algorithm lab](https://abderahmaneh.github.io/SmartWorkout/#/lab) ·
+[880 exercises](https://abderahmaneh.github.io/SmartWorkout/#/exercises)
 
-This started as a second-year AI project at ENSIA (École Nationale Supérieure d'Intelligence
-Artificielle, Algeria). The original version is kept in [`legacy/v1`](legacy/v1). This README explains
-what was wrong with it and how v2 fixes it.
+[![Deploy](https://github.com/AbderahmaneH/SmartWorkout/actions/workflows/deploy.yml/badge.svg)](https://github.com/AbderahmaneH/SmartWorkout/actions/workflows/deploy.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Python](https://img.shields.io/badge/data_pipeline-Python-3776AB?logo=python&logoColor=white)
+![No backend](https://img.shields.io/badge/backend-none-131c33)
+
+</div>
+
+<table>
+<tr>
+<td width="38%" valign="top">
+<img src="docs/solver.gif" alt="The constraint solver placing muscle groups on training days, backtracking, and settling on an upper / lower split" />
+</td>
+<td valign="top">
+
+Tell Setlist **which days you can train, for how long, with what equipment and for what goal**. You get a
+four-week program back:
+
+- **The week is a constraint problem.** Every muscle gets two sessions with 48 hours of recovery, and the
+  work fits your session length. The animation on the left is a real solve: plates go on, come off when the
+  solver backtracks, and it settles on the most balanced week.
+- **Every session is a search problem.** Seven algorithms (DFS, DLS, greedy, A\*, hill climbing, simulated
+  annealing, a genetic algorithm) compete to choose exercises, sets and rest. A\* can prove when a session
+  is optimal.
+- **The data is built for planning.** 880 exercises with start and end photos, each annotated with
+  movement pattern, the gear it really needs, the joints it loads and how standard it is.
+
+Running everything in the browser means no account, no server and no tracking. A plan re-solves in well under a
+second whenever you change something.
+
+</td>
+</tr>
+</table>
 
 ---
 
-## What you can do on the site
+## Tour
 
-| Page | What it does |
-|---|---|
-| **Planner** | Pick goal, experience, training days, session length, equipment, joints to go easy on and muscle focus. The program re-solves live in a Web Worker: weekly split, every session with sets, reps and rest, warm-up and cool-down, weekly volume per muscle against the recommended range, and a four-week progression. You can swap any exercise for a similar one, shuffle, print, or copy a link that recreates the exact plan. |
-| **Lab** | Runs all seven search algorithms on one of your own sessions and plots how fast each converges. A* shows its upper bound and tells you when it has proved the session optimal. |
-| **Exercises** | All 880 exercises with their start and end photos, played as a two-frame stop-motion loop, plus the planning data added to each one. |
+### Planner: change anything, the program re-solves
 
-![The planner](docs/planner.png)
+![The planner: profile on the left, the week drawn as loaded barbells on the right](docs/planner.png)
+
+<table>
+<tr>
+<td width="55%" valign="top">
+<img src="docs/session.png" alt="One session: exercises with sets, reps and rest, an expanded exercise with photos, steps and swap options" />
+</td>
+<td valign="top">
+
+Every session lists **sets, rep range and rest** for your goal, a warm-up and a cool-down. Open any exercise
+to see its start and end photos played as a loop, step-by-step instructions, and **similar exercises to swap
+in**.
+
+Below the sessions, each muscle's **weekly volume** is checked against the recommended range, followed by a
+**four-week block** of rising effort and a deload week.
+
+Plans can be **printed** or shared as a **link** that rebuilds the exact same program.
+
+<img src="docs/volume.png" alt="Weekly sets per muscle against the recommended range, and the four-week block" />
+
+</td>
+</tr>
+</table>
+
+### Algorithm lab: watch seven searchers race on your own session
+
+![The lab: a table of seven algorithms with score, evaluations and time, and a convergence chart](docs/lab.png)
+
+### Exercise library: 880 exercises, annotated for planning
+
+![The exercise library with the detail drawer open on Pullups](docs/exercise-detail.png)
+
+### On a phone
+
+<p>
+<img src="docs/mobile-home.png" width="260" alt="Homepage on a phone" />
+&nbsp;&nbsp;
+<img src="docs/mobile-plan.png" width="260" alt="Planner on a phone" />
+</p>
+
+---
+
+## From a class project to this
+
+This started as a second-year AI project at **ENSIA** (École Nationale Supérieure d'Intelligence
+Artificielle, Algeria), built as a Streamlit demo and a static mock-up. The original is kept untouched in
+[`legacy/v1`](legacy/v1), and tag [`v1-original`](../../tree/v1-original) marks the repository as it was.
+v2 keeps the original idea (classical search for workout planning) and rebuilds the model, the data and the
+product around it. The rest of this README explains how it works and what changed.
 
 ---
 
@@ -158,7 +234,7 @@ the instruction text and converts the 1,746 photos to WebP (100 MB down to 22 MB
 
 ---
 
-## From the class project to v2
+## What changed since v1
 
 | | v1 (2024 class project) | v2 |
 |---|---|---|
